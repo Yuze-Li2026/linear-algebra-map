@@ -1,0 +1,201 @@
+{
+  "main": {
+    "id": "b46e0f49b81f97d3",
+    "type": "split",
+    "children": [
+      {
+        "id": "7ed9901c4caffc0c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "456222b3135c257d",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "46813d3484f6c004",
+    "type": "split",
+    "children": [
+      {
+        "id": "cb942c0aa86af35b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cfb8cf3917d9ae94",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "13421696637303a1",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "4b180927d831931c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e4b7f279fdcafd5d",
+    "type": "split",
+    "children": [
+      {
+        "id": "019d3d1e0bc78d22",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0783bbd19be41ec6",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "a030e3eaf53d6ba3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "b2b6b79d86688644",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "096ca6fc25f69432",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "6f0b293b1b878190",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "cfb8cf3917d9ae94",
+  "lastOpenFiles": [
+    "README.md",
+    "concepts/奇异值分解.md",
+    "concepts/图与网络.md",
+    "concepts/解的结构与秩.md",
+    "concepts/特征值与特征向量.md",
+    "concepts/高斯消元.md",
+    "concepts/傅里叶级数与正交基.md",
+    "concepts/复数矩阵与快速傅里叶变换.md",
+    "concepts/基变换.md",
+    "concepts/差分方程与矩阵指数.md",
+    "concepts/对称矩阵与谱定理.md",
+    "concepts/对角化.md",
+    "concepts/Markov矩阵与稳态.md",
+    "concepts/正定矩阵.md"
+  ]
+}
