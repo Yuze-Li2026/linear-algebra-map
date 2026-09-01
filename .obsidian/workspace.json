@@ -11,10 +11,14 @@
             "id": "456222b3135c257d",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "concepts/特征值与特征向量.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "特征值与特征向量"
             }
           }
         ]
@@ -181,7 +185,7 @@
       "bases:新建数据库": false
     }
   },
-  "active": "cfb8cf3917d9ae94",
+  "active": "456222b3135c257d",
   "lastOpenFiles": [
     "README.md",
     "concepts/奇异值分解.md",
