@@ -54,6 +54,8 @@ function checkMath(doc, name) {
       `${name} 第 ${line} 行的行内公式前应留空格，避免 GitHub 将定界符当作正文`);
     check(!/\\[,;{}| ]/.test(formula),
       `${name} 第 ${line} 行包含 GitHub 会去掉反斜杠的命令，请改用具名 LaTeX 命令`);
+    check(!/\\\\/.test(formula),
+      `${name} 第 ${line} 行的矩阵或对齐环境请用 \\cr 换行，避免 GitHub 吞掉一条反斜杠`);
   }
 }
 

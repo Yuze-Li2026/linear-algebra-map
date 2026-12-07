@@ -13,20 +13,20 @@ $$
 
 $$
 \det(B-\lambda I) = \det(A-\lambda I)
-\thickspace\Longrightarrow\thickspace
+\quad\Longrightarrow\quad
 \text{相似矩阵特征值相同}
 $$
 
 $$
-J = \begin{pmatrix} J_1 & & \\enspace& \ddots & \\enspace& & J_s \end{pmatrix},
+J = \begin{pmatrix} J_1 & & \cr & \ddots & \cr & & J_s \end{pmatrix},
 \qquad
-J_k = \begin{pmatrix} \lambda_k & 1 & & \\enspace& \lambda_k & \ddots & \\enspace& & \ddots & 1 \\enspace& & & \lambda_k \end{pmatrix}
+J_k = \begin{pmatrix} \lambda_k & 1 & & \cr & \lambda_k & \ddots & \cr & & \ddots & 1 \cr & & & \lambda_k \end{pmatrix}
 \qquad (\text{Jordan 块})
 $$
 
 ## 推导与说明
 
-**相似为什么重要。** $\det(M^{-1}AM-\lambda I)=\det(M^{-1}(A-\lambda I)M)=\det(A-\lambda I)$（用[行列式](行列式.md)的乘积规则与 $\det M^{-1}=1/\det M$），所以相似矩阵有相同的特征多项式、特征值、迹与行列式。反过来特征值相同**不保证**相似（如 $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 与零矩阵特征值都为 $0$ 但秩不同）。特征向量在相似下按 $x\mapsto M^{-1}x$ 变换。
+**相似为什么重要。** $\det(M^{-1}AM-\lambda I)=\det(M^{-1}(A-\lambda I)M)=\det(A-\lambda I)$（用[行列式](行列式.md)的乘积规则与 $\det M^{-1}=1/\det M$），所以相似矩阵有相同的特征多项式、特征值、迹与行列式。反过来特征值相同**不保证**相似（如 $\begin{pmatrix}0&1 \cr 0&0\end{pmatrix}$ 与零矩阵特征值都为 $0$ 但秩不同）。特征向量在相似下按 $x\mapsto M^{-1}x$ 变换。
 
 **与对角化的关系。** [对角化](对角化.md) $A=S\Lambda S^{-1}$ 意味着 $A$ 与对角阵 $\Lambda$ 相似。对复方阵，若某个特征值的几何重数小于代数重数，则该特征值至少有一个大小大于 $1$ 的 Jordan 块。
 
@@ -38,7 +38,7 @@ $$
 
 ## 例题与检验
 
-取 $A=\begin{pmatrix}5&1\\0&5\end{pmatrix}$。有 $(A-5I)e_2=e_1$ 和 $(A-5I)e_1=0$，所以 $(e_1,e_2)$ 是长度为 $2$ 的 Jordan 链。 $N(A-5I)$ 的维数为 $1$， $N((A-5I)^2)$ 的维数为 $2$，确有一个大小为 $2$ 的块。令 $t=0$ 可验证 $e^{At}=e^{5t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ 满足初始条件。
+取 $A=\begin{pmatrix}5&1 \cr 0&5\end{pmatrix}$。有 $(A-5I)e_2=e_1$ 和 $(A-5I)e_1=0$，所以 $(e_1,e_2)$ 是长度为 $2$ 的 Jordan 链。 $N(A-5I)$ 的维数为 $1$， $N((A-5I)^2)$ 的维数为 $2$，确有一个大小为 $2$ 的块。令 $t=0$ 可验证 $e^{At}=e^{5t}\begin{pmatrix}1&t \cr 0&1\end{pmatrix}$ 满足初始条件。
 
 ## 逻辑依赖
 

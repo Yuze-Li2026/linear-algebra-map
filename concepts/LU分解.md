@@ -15,7 +15,7 @@ $$
 $$
 A = E^{-1} U = L U,
 \qquad
-L = E^{-1} = \begin{pmatrix} 1 & 0 & 0 \\enspace l_{21} & 1 & 0 \\enspace l_{31} & l_{32} & 1 \end{pmatrix}
+L = E^{-1} = \begin{pmatrix} 1 & 0 & 0 \cr l_{21} & 1 & 0 \cr l_{31} & l_{32} & 1 \end{pmatrix}
 $$
 
 ## 推导与说明
@@ -26,10 +26,10 @@ $$
 
 $$
 E_{21}^{-1} E_{31}^{-1} =
-\begin{pmatrix} 1 & 0 & 0 \\enspace l_{21} & 1 & 0 \\enspace0 & 0 & 1 \end{pmatrix}
-\begin{pmatrix} 1 & 0 & 0 \\enspace0 & 1 & 0 \\enspace l_{31} & 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \cr l_{21} & 1 & 0 \cr 0 & 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \cr 0 & 1 & 0 \cr l_{31} & 0 & 1 \end{pmatrix}
 =
-\begin{pmatrix} 1 & 0 & 0 \\enspace l_{21} & 1 & 0 \\enspace l_{31} & 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0 \cr l_{21} & 1 & 0 \cr l_{31} & 0 & 1 \end{pmatrix}
 $$
 
 三个逆消元矩阵按 $E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}$ 的顺序相乘时，乘数落在 $L$ 的对应位置。若交换乘积顺序，结果可能改变，例如 $E_{32}E_{21}$ 的 $(3,1)$ 元素是 $l_{32}l_{21}$。 $U$ 同时保存主元和主元右侧的消元结果。
@@ -40,7 +40,7 @@ $$
 
 ## 例题与检验
 
-令 $A=\begin{pmatrix}0&2\\3&1\end{pmatrix}$。交换两行后， $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$， $L=I_2$， $U=\begin{pmatrix}3&1\\0&2\end{pmatrix}$。此时 $LU=PA$。取 $b=(4,5)^T$，回代 $Ux=Pb=(5,4)^T$ 得 $x=(1,2)^T$，代回原系统可复核。
+令 $A=\begin{pmatrix}0&2 \cr 3&1\end{pmatrix}$。交换两行后， $P=\begin{pmatrix}0&1 \cr 1&0\end{pmatrix}$， $L=I_2$， $U=\begin{pmatrix}3&1 \cr 0&2\end{pmatrix}$。此时 $LU=PA$。取 $b=(4,5)^T$，回代 $Ux=Pb=(5,4)^T$ 得 $x=(1,2)^T$，代回原系统可复核。
 
 ## 逻辑依赖
 
