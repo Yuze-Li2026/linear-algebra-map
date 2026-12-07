@@ -2,20 +2,20 @@
 
 ## 一句话定义
 
-这里采用列随机约定。$A$ 是非负方阵，每列和为 $1$，$a_{ij}$ 表示从状态 $j$ 到状态 $i$ 的转移概率。稳态是满足 $A\pi=\pi$ 的概率向量。
+这里采用列随机约定。 $A$ 是非负方阵，每列和为 $1$， $a_{ij}$ 表示从状态 $j$ 到状态 $i$ 的转移概率。稳态是满足 $A\pi=\pi$ 的概率向量。
 
 ## 核心公式
 
 $$
-A \ge 0\ (\text{逐元素}),\qquad
-\sum_{i} a_{ij} = 1\ \text{对每个}\ j
+A \ge 0\enspace(\text{逐元素}),\qquad
+\sum_{i} a_{ij} = 1\enspace\text{对每个}\enspace j
 \qquad (\text{Markov 矩阵})
 $$
 
 $$
 \lambda_1 = 1,
 \qquad
-|\lambda_i| \le 1\ \text{对全部特征值}
+|\lambda_i| \le 1\enspace\text{对全部特征值}
 $$
 
 $$
@@ -29,18 +29,18 @@ $$
 **守恒与谱半径。** $\mathbf1^TA=\mathbf1^T$ 给出左特征值 $1$。转置保留特征多项式，所以 $1$ 也是 $A$ 的特征值。对任意实或复向量 $z$，按列求和可得
 
 $$
-\|Az\|_1\le \sum_{i,j}a_{ij}|z_j|=\sum_j|z_j|=\|z\|_1.
+\lVert Az\rVert_1\le \sum_{i,j}a_{ij}|z_j|=\sum_j|z_j|=\lVert z\rVert_1.
 $$
 
 将 $z$ 取为特征向量即得 $|\lambda|\le1$。稳态概率向量至少存在一个。对任意概率初值，迭代的平均 $\bar u_N=N^{-1}\sum_{k=0}^{N-1}u_k$ 仍在紧的概率单纯形中，且 $A\bar u_N-\bar u_N=(u_N-u_0)/N\to0$。任何收敛子列的极限都是稳态。
 
-**何时收敛到唯一稳态。** 若存在整数 $q\ge1$ 使 $A^q$ 的每个元素都严格为正（$A$ 为本原矩阵），取 $\varepsilon$ 为其最小元素。对分量和为零的 $z$，有 $A^qz=(A^q-\varepsilon\mathbf1\mathbf1^T)z$，右侧矩阵非负且列和为 $1-n\varepsilon<1$。因此 $A^q$ 在该子空间上严格收缩。任意两个稳态的差必须为零，且对每个概率初值有 $u_k\to\pi$。有限不可约且非周期的链满足这一本原条件。
+**何时收敛到唯一稳态。** 若存在整数 $q\ge1$ 使 $A^q$ 的每个元素都严格为正（ $A$ 为本原矩阵），取 $\varepsilon$ 为 $A^q$ 的最小元素。对分量和为零的 $z$，有 $A^qz=(A^q-\varepsilon\mathbf1\mathbf1^T)z$，右侧矩阵非负且列和为 $\rho=1-n\varepsilon<1$。因此 $\lVert A^qz\rVert_1\le\rho\lVert z\rVert_1$。任意两个稳态的差被 $A^q$ 固定，故只能为零。对任意概率初值， $u_0-\pi$ 的分量和为零。反复使用收缩估计，并用 $\lVert Az\rVert_1\le\lVert z\rVert_1$ 处理剩余的不到 $q$ 步，就得到 $u_k\to\pi$。有限不可约且非周期的链满足这一本原条件。
 
 ## 例题与检验
 
 令 $A=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$。由 $0.1\pi_1=0.2\pi_2$ 与 $\pi_1+\pi_2=1$ 得 $\pi=(2/3,1/3)^T$。向量 $(1,-1)^T$ 的特征值是 $0.7$，因此 $u_k=\pi+0.7^k(u_0-\pi)$。
 
-交换矩阵 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 也有唯一稳态 $(1/2,1/2)^T$，但从 $(1,0)^T$ 出发时在两个状态之间交替。若 $A=I$，每个概率向量都是稳态。
+交换矩阵 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 有唯一稳态 $(1/2,1/2)^T$，从 $(1,0)^T$ 出发时却会在两个状态之间交替。若 $A=I$，每个概率向量都是稳态。若 $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任意初值都在一步后到达稳态 $(1,0)^T$，而 $A^q=A$ 对所有 $q\ge1$ 成立。这说明本原性是收敛到唯一稳态的一个充分条件。
 
 ## 逻辑依赖
 

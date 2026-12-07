@@ -40,6 +40,23 @@ function noteLinks(doc, source) {
   return localLinks(doc, source).filter((path) => notes.has(path));
 }
 
+function checkMath(doc, name) {
+  const displays = doc.match(/^\$\$$/gm) ?? [];
+  check(displays.length % 2 === 0, `${name} 的独立公式定界符未配对`);
+  doc.split('\n').forEach((line, index) => {
+    const dollars = line.match(/(?<!\\)\$/g) ?? [];
+    check(dollars.length % 2 === 0, `${name} 第 ${index + 1} 行的行内公式定界符未配对`);
+  });
+  for (const match of doc.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g)) {
+    const formula = match[1] ?? match[2];
+    const line = doc.slice(0, match.index).split('\n').length;
+    check(match[2] === undefined || match.index === 0 || /\s/.test(doc[match.index - 1]),
+      `${name} 第 ${line} 行的行内公式前应留空格，避免 GitHub 将定界符当作正文`);
+    check(!/\\[,;{}| ]/.test(formula),
+      `${name} 第 ${line} 行包含 GitHub 会去掉反斜杠的命令，请改用具名 LaTeX 命令`);
+  }
+}
+
 const headings = ['一句话定义', '核心公式', '推导与说明', '例题与检验',
   '逻辑依赖', '后续概念', '简要总结', '课程资料'];
 const prerequisites = new Map();
@@ -54,12 +71,7 @@ for (const [path, doc] of notes) {
   }
   localLinks(doc, path);
 
-  const displays = doc.match(/^\$\$$/gm) ?? [];
-  check(displays.length % 2 === 0, `${name} 的独立公式定界符未配对`);
-  doc.split('\n').forEach((line, index) => {
-    const dollars = line.match(/(?<!\\)\$/g) ?? [];
-    check(dollars.length % 2 === 0, `${name} 第 ${index + 1} 行的行内公式定界符未配对`);
-  });
+  checkMath(doc, name);
 
   for (const [heading, graph] of [['逻辑依赖', prerequisites], ['后续概念', successors]]) {
     const targets = localLinks(section(doc, heading), path);
@@ -70,6 +82,7 @@ for (const [path, doc] of notes) {
   }
 }
 localLinks(readme, readmePath);
+checkMath(readme, 'README.md');
 for (const [note, before] of prerequisites) {
   for (const dependency of before) {
     check(successors.get(dependency)?.has(note), `依赖 ${dependency} → ${note} 缺少后续链接`);

@@ -14,7 +14,7 @@
 | 理解矩阵分解与低秩近似 | [LU分解](concepts/LU分解.md) → [矩阵空间与秩一矩阵](concepts/矩阵空间与秩一矩阵.md) → [Gram-Schmidt正交化与QR分解](concepts/Gram-Schmidt正交化与QR分解.md) → [对称矩阵与谱定理](concepts/对称矩阵与谱定理.md) → [奇异值分解](concepts/奇异值分解.md) → [左逆、右逆与伪逆](concepts/左逆、右逆与伪逆.md) |
 | 理解变换与坐标 | [线性无关、基与维数](concepts/线性无关、基与维数.md) → [线性变换](concepts/线性变换.md) → [基变换](concepts/基变换.md) → [相似矩阵与Jordan标准形](concepts/相似矩阵与Jordan标准形.md) |
 
-默认矩阵与向量取实数，向量用列表示，向量范数为欧氏范数。涉及特征值、Jordan 形、复内积或傅里叶变换时，各篇注明所用的数域和符号约定。矩阵范数用下标区分，例如谱范数 $\|A\|_2$ 和 Frobenius 范数 $\|A\|_F$。
+默认矩阵与向量取实数，向量用列表示，向量范数为欧氏范数。涉及特征值、Jordan 形、复内积或傅里叶变换时，各篇注明所用的数域和符号约定。矩阵范数用下标区分，例如谱范数 $\lVert A\rVert_2$ 和 Frobenius 范数 $\lVert A\rVert_F$。
 
 ## 课程视频索引
 

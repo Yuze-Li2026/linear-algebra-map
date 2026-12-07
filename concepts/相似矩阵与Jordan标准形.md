@@ -8,19 +8,19 @@
 
 $$
 B = M^{-1} A M
-\qquad (M\ \text{可逆})
+\qquad (M\enspace\text{可逆})
 $$
 
 $$
 \det(B-\lambda I) = \det(A-\lambda I)
-\;\Longrightarrow\;
+\thickspace\Longrightarrow\thickspace
 \text{相似矩阵特征值相同}
 $$
 
 $$
-J = \begin{pmatrix} J_1 & & \\ & \ddots & \\ & & J_s \end{pmatrix},
+J = \begin{pmatrix} J_1 & & \\enspace& \ddots & \\enspace& & J_s \end{pmatrix},
 \qquad
-J_k = \begin{pmatrix} \lambda_k & 1 & & \\ & \lambda_k & \ddots & \\ & & \ddots & 1 \\ & & & \lambda_k \end{pmatrix}
+J_k = \begin{pmatrix} \lambda_k & 1 & & \\enspace& \lambda_k & \ddots & \\enspace& & \ddots & 1 \\enspace& & & \lambda_k \end{pmatrix}
 \qquad (\text{Jordan 块})
 $$
 
@@ -30,15 +30,15 @@ $$
 
 **与对角化的关系。** [对角化](对角化.md) $A=S\Lambda S^{-1}$ 意味着 $A$ 与对角阵 $\Lambda$ 相似。对复方阵，若某个特征值的几何重数小于代数重数，则该特征值至少有一个大小大于 $1$ 的 Jordan 块。
 
-**Jordan 链与数域。** 对大小为 $d$ 的块 $J_d(\lambda)=\lambda I+N$，$N$ 在紧邻主对角线的上方取 $1$，且 $N^d=0$。相应的基向量满足 $(A-\lambda I)v_1=0$、$(A-\lambda I)v_j=v_{j-1}$（$2\le j\le d$）。在给定数域内存在这种 Jordan 形的条件是特征多项式在该数域完全分裂。一般实矩阵可先扩张到复数域。
+**Jordan 链与数域。** 对大小为 $d$ 的块 $J_d(\lambda)=\lambda I+N$， $N$ 在紧邻主对角线的上方取 $1$，且 $N^d=0$。相应的基向量满足 $(A-\lambda I)v_1=0$、 $(A-\lambda I)v_j=v_{j-1}$（ $2\le j\le d$）。在给定数域内存在这种 Jordan 形的条件是特征多项式在该数域完全分裂。一般实矩阵可先扩张到复数域。
 
-**块数和块大小。** 对固定的 $\lambda$，$\dim N((A-\lambda I)^k)-\dim N((A-\lambda I)^{k-1})$ 等于大小至少为 $k$ 的块数。取 $k=1$ 可得块数就是几何重数，各块大小之和等于代数重数。块的排列顺序可以改变，块的大小与特征值共同判定相似性。
+**块数和块大小。** 对固定的 $\lambda$， $\dim N((A-\lambda I)^k)-\dim N((A-\lambda I)^{k-1})$ 等于大小至少为 $k$ 的块数。取 $k=1$ 可得块数就是几何重数，各块大小之和等于代数重数。块的排列顺序可以改变，块的大小与特征值共同判定相似性。
 
-**幂与指数。** 对非负整数 $m$，$J_d(\lambda)^m=\sum_{j=0}^{\min(m,d-1)}\binom{m}{j}\lambda^{m-j}N^j$，其中标量的零次幂取 $1$。矩阵指数为 $e^{J_d(\lambda)t}=e^{\lambda t}\sum_{j=0}^{d-1}t^jN^j/j!$。这些式子可直接用于[差分方程与矩阵指数](差分方程与矩阵指数.md)。
+**幂与指数。** 对非负整数 $m$， $J_d(\lambda)^m=\sum_{j=0}^{\min(m,d-1)}\binom{m}{j}\lambda^{m-j}N^j$，其中标量的零次幂取 $1$。矩阵指数为 $e^{J_d(\lambda)t}=e^{\lambda t}\sum_{j=0}^{d-1}t^jN^j/j!$。这些式子可直接用于[差分方程与矩阵指数](差分方程与矩阵指数.md)。
 
 ## 例题与检验
 
-取 $A=\begin{pmatrix}5&1\\0&5\end{pmatrix}$。有 $(A-5I)e_2=e_1$ 和 $(A-5I)e_1=0$，所以 $(e_1,e_2)$ 是长度为 $2$ 的 Jordan 链。$N(A-5I)$ 的维数为 $1$，$N((A-5I)^2)$ 的维数为 $2$，确有一个大小为 $2$ 的块。令 $t=0$ 可验证 $e^{At}=e^{5t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ 满足初始条件。
+取 $A=\begin{pmatrix}5&1\\0&5\end{pmatrix}$。有 $(A-5I)e_2=e_1$ 和 $(A-5I)e_1=0$，所以 $(e_1,e_2)$ 是长度为 $2$ 的 Jordan 链。 $N(A-5I)$ 的维数为 $1$， $N((A-5I)^2)$ 的维数为 $2$，确有一个大小为 $2$ 的块。令 $t=0$ 可验证 $e^{At}=e^{5t}\begin{pmatrix}1&t\\0&1\end{pmatrix}$ 满足初始条件。
 
 ## 逻辑依赖
 
