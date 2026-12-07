@@ -52,6 +52,8 @@ function checkMath(doc, name) {
     const line = doc.slice(0, match.index).split('\n').length;
     check(match[2] === undefined || match.index === 0 || /\s/.test(doc[match.index - 1]),
       `${name} 第 ${line} 行的行内公式前应留空格，避免 GitHub 将定界符当作正文`);
+    check(match[2] === undefined || !/\\begin\{/.test(formula),
+      `${name} 第 ${line} 行的矩阵或对齐环境应放在独立公式块里`);
     check(!/\\[,;{}| ]/.test(formula),
       `${name} 第 ${line} 行包含 GitHub 会去掉反斜杠的命令，请改用具名 LaTeX 命令`);
     check(!/\\\\/.test(formula),
