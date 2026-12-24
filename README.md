@@ -1,10 +1,15 @@
 # MIT 18.06 线性代数知识图谱
 
-> **中文** · [English](README.en.md)
+> **中文** · [English](README.en.md) · [在线交互式 DAG 图谱与阅读器 (GitHub Pages)](https://yuze-li2026.github.io/linear-algebra-map/)
+
+[![Interactive DAG](https://img.shields.io/badge/Interactive%20DAG-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
+[![CI](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
+[![Concepts: 30](https://img.shields.io/badge/MIT%2018.06-30%20Concepts%20%C2%B7%2066%20Edges-9a3412.svg)](#依赖深度)
 
 用 30 篇笔记学习 Gilbert Strang 的线性代数课程。每篇包含定义、公式、推导和可复算的例题，附上前置概念、后续概念和对应的课程视频。
 
-在 GitHub 上可以直接点击目录或笔记内的链接。在 Obsidian 中将仓库根目录作为库打开，使用局部图谱查看当前笔记的前后联系。
+无需安装即可直接打开[在线交互式 DAG 知识图谱](https://yuze-li2026.github.io/linear-algebra-map/)（支持点击任意概念高亮完整前置/后续依赖链、5 条学习路径高亮、KaTeX 公式阅读与掌握进度追踪）；也可在 GitHub 直接浏览或以 Obsidian 打开根目录使用局部图谱。
 
 ![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
 

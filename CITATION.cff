@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this MIT 18.06 linear algebra knowledge graph or interactive DAG explorer, please cite it as below."
+type: software
+title: "MIT 18.06 Linear Algebra Knowledge Graph & Interactive DAG Explorer"
+authors:
+  - family-names: Li
+    given-names: Yuze
+repository-code: "https://github.com/Yuze-Li2026/linear-algebra-map"
+url: "https://yuze-li2026.github.io/linear-algebra-map/"
+license: MIT
+keywords:
+  - linear-algebra
+  - mit-18-06
+  - gilbert-strang
+  - knowledge-graph
+  - obsidian
+  - svd
+  - eigenvalues

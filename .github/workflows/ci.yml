@@ -1,0 +1,28 @@
+name: CI — Knowledge Graph Integrity & DAG Site Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Verify 30 concept notes, DAG acyclicity, LaTeX & MIT OCW index
+        run: node scripts/check-notes.mjs
+
+      - name: Build interactive DAG explorer site & validate bundle
+        run: |
+          node scripts/build-site.mjs --out _site
+          node -e "import('node:fs').then(fs => { const d = JSON.parse(fs.readFileSync('_site/data/graph.json','utf8')); if (d.nodes.length < 30 || d.edges.length < 60) process.exit(1); console.log('Verified graph bundle:', d.nodes.length, 'nodes,', d.edges.length, 'edges'); })"

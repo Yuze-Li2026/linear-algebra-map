@@ -1,8 +1,12 @@
 # MIT 18.06 Linear Algebra Knowledge Graph (Gilbert Strang)
 
-> [中文 README](README.md) · **English**
+> [中文 README](README.md) · **English** · [Interactive DAG Explorer (GitHub Pages)](https://yuze-li2026.github.io/linear-algebra-map/)
 
-A structured **Obsidian knowledge graph** and **30 self-contained Chinese study notes** covering Gilbert Strang's classic **MIT 18.06 Linear Algebra (Spring 2010)** course.
+[![Interactive DAG](https://img.shields.io/badge/Interactive%20DAG-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
+[![CI](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
+
+A structured **Obsidian knowledge graph**, **interactive web DAG explorer**, and **30 self-contained Chinese study notes** covering Gilbert Strang's classic **MIT 18.06 Linear Algebra (Spring 2010)** course. Explore it zero-install in your browser at https://yuze-li2026.github.io/linear-algebra-map/.
 
 Every note includes a one-sentence definition, canonical formulas, mathematical derivations, verifiable worked examples, explicit prerequisite/successor graph links, and direct anchors to MIT OCW lecture videos and assignments.
 
