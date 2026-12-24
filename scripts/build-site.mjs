@@ -205,10 +205,10 @@ const INDEX_HTML = `<!doctype html>
           <small data-i18n="subtitle">线性代数知识图谱</small>
         </span>
       </a>
-      <nav class="eco-crumbs" aria-label="Curriculum ecosystem">
-        <a href="https://yuze-li2026.github.io/" target="_blank" rel="noopener">Yuze Li Hub</a>
+      <nav class="eco-crumbs" aria-label="Links">
+        <a href="https://yuze-li2026.github.io/" target="_blank" rel="noopener">Yuze Li</a>
         <span>/</span>
-        <a href="https://yuze-li2026.github.io/discrete-mathematics/" target="_blank" rel="noopener">6.042J Discrete Math</a>
+        <a href="https://yuze-li2026.github.io/discrete-mathematics/" target="_blank" rel="noopener">6.042J</a>
         <span>/</span>
         <a href="https://yuze-li2026.github.io/machine-learning-dojo/" target="_blank" rel="noopener">ML Dojo</a>
       </nav>
