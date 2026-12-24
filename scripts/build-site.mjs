@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency static site builder for MIT 18.06 Linear Algebra Knowledge Graph.
- * Parses `concepts/*.md` & `README.md` dynamically — adding Concept 31+ updates
- * the interactive prerequisite DAG & KaTeX reader automatically.
+ * Zero-CDN, reading-first academic monograph + full-width toggleable DAG builder
+ * for MIT 18.06 Linear Algebra (Gilbert Strang).
+ * Pre-renders all Markdown & KaTeX equations at build time and bundles KaTeX CSS/fonts locally.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const katex = require('katex');
+const { marked } = require('marked');
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CONCEPTS_DIR = join(ROOT, 'concepts');
@@ -50,15 +55,43 @@ const EN_NAMES = {
   '左逆、右逆与伪逆': 'Left/Right Inverses & Pseudoinverse',
 };
 
+function preRenderMd(md, validIds) {
+  const tokens = [];
+  const put = (h) => { const k = `@@K${tokens.length}@@`; tokens.push(h); return k; };
+
+  let s = md.replace(/\$\$\n([\s\S]*?)\n\$\$/g, (_, tex) => {
+    const clean = tex.trim().replace(/\\cr\b/g, '\\\\');
+    const html = katex.renderToString(clean, { displayMode: true, throwOnError: false, strict: false });
+    return put(`<div class="math-display">${html}</div>`);
+  });
+  s = s.replace(/(?<!\\)\$([^$\n]+?)\$/g, (_, tex) => {
+    const html = katex.renderToString(tex.trim(), { displayMode: false, throwOnError: false, strict: false });
+    return put(html);
+  });
+
+  let html = marked.parse(s, { gfm: true });
+  html = html.replace(/@@K(\d+)@@/g, (_, idx) => tokens[Number(idx)] ?? '');
+
+  html = html.replace(/href="([^"]+)"/g, (full, href) => {
+    if (href.startsWith('http://') || href.startsWith('https://')) {
+      return `href="${href}" target="_blank" rel="noopener"`;
+    }
+    const target = decodeURIComponent(href.split('#')[0]).replace(/^concepts\//, '').replace(/\.md$/, '');
+    if (validIds.has(target)) return `href="#/concept/${encodeURIComponent(target)}"`;
+    return full;
+  });
+
+  return html;
+}
+
 function parseConcepts() {
   const files = readdirSync(CONCEPTS_DIR).filter((f) => f.endsWith('.md')).sort();
+  const validIds = new Set(files.map((f) => f.slice(0, -3)));
   const conceptMap = new Map();
 
   for (const file of files) {
     const id = file.slice(0, -3);
-    const full = join(CONCEPTS_DIR, file);
-    const doc = read(full);
-
+    const doc = read(join(CONCEPTS_DIR, file));
     const depSection = section(doc, '逻辑依赖');
     const succSection = section(doc, '后续概念');
     const resSection = section(doc, '课程资料');
@@ -68,7 +101,7 @@ function parseConcepts() {
       const isPrimary = line.includes('主要前置');
       for (const link of mdLinks(line)) {
         const target = decodeURIComponent(link.href.split('#')[0]).replace(/\.md$/, '');
-        if (!target.startsWith('http')) {
+        if (!target.startsWith('http') && validIds.has(target)) {
           prereqs.push({ id: target, primary: isPrimary });
         }
       }
@@ -76,7 +109,7 @@ function parseConcepts() {
 
     const successors = mdLinks(succSection)
       .map((l) => decodeURIComponent(l.href.split('#')[0]).replace(/\.md$/, ''))
-      .filter((t) => !t.startsWith('http'));
+      .filter((t) => validIds.has(t));
 
     const lectures = mdLinks(resSection)
       .filter((l) => l.href.startsWith('http'))
@@ -87,29 +120,25 @@ function parseConcepts() {
       name: id,
       nameEn: EN_NAMES[id] || id,
       file: `concepts/${file}`,
-      definition: section(doc, '一句话定义'),
-      formulas: section(doc, '核心公式'),
-      derivation: section(doc, '推导与说明'),
-      example: section(doc, '例题与检验'),
-      summary: section(doc, '简要总结'),
+      definitionHtml: preRenderMd(section(doc, '一句话定义'), validIds),
+      formulasHtml: preRenderMd(section(doc, '核心公式'), validIds),
+      derivationHtml: preRenderMd(section(doc, '推导与说明'), validIds),
+      exampleHtml: preRenderMd(section(doc, '例题与检验'), validIds),
+      summaryHtml: preRenderMd(section(doc, '简要总结'), validIds),
+      searchText: `${id} ${EN_NAMES[id] || ''} ${section(doc, '一句话定义')}`,
       prereqs,
       successors,
       lectures,
-      body: doc,
     });
   }
 
-  // Compute topological depth (longest path from roots)
   const depths = new Map();
   const visiting = new Set();
   function getDepth(id) {
     if (depths.has(id)) return depths.get(id);
     if (visiting.has(id)) throw new Error(`Cycle detected involving ${id}`);
     visiting.add(id);
-    const node = conceptMap.get(id);
-    const pDepths = (node?.prereqs || [])
-      .filter((p) => conceptMap.has(p.id))
-      .map((p) => getDepth(p.id));
+    const pDepths = (conceptMap.get(id)?.prereqs || []).map((p) => getDepth(p.id));
     const d = pDepths.length ? 1 + Math.max(...pDepths) : 0;
     visiting.delete(id);
     depths.set(id, d);
@@ -121,11 +150,7 @@ function parseConcepts() {
   for (const [id, c] of conceptMap) {
     c.depth = getDepth(id);
     nodes.push(c);
-    for (const p of c.prereqs) {
-      if (conceptMap.has(p.id)) {
-        edges.push({ from: p.id, to: id, primary: p.primary });
-      }
-    }
+    for (const p of c.prereqs) edges.push({ from: p.id, to: id, primary: p.primary });
   }
   nodes.sort((a, b) => a.depth - b.depth || a.id.localeCompare(b.id, 'zh-CN'));
   return { nodes, edges };
@@ -134,8 +159,7 @@ function parseConcepts() {
 function parseReadmeMetadata() {
   const readme = read(join(ROOT, 'README.md'));
   const tracks = [];
-  const startSec = section(readme, '从这里开始');
-  for (const row of startSec.split('\n')) {
+  for (const row of section(readme, '从这里开始').split('\n')) {
     const m = row.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/);
     if (!m || m[1].startsWith('---') || m[1] === '学习目标') continue;
     const steps = mdLinks(m[2]).map((l) => decodeURIComponent(l.href).replace(/^concepts\//, '').replace(/\.md$/, ''));
@@ -143,25 +167,30 @@ function parseReadmeMetadata() {
   }
 
   const lectures = [];
-  const lecSec = section(readme, '课程视频索引');
-  for (const row of lecSec.split('\n')) {
+  for (const row of section(readme, '课程视频索引').split('\n')) {
     const m = row.match(/^\|\s*(\d+b?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/);
     if (!m) continue;
     const vid = mdLinks(m[2])[0];
     const concepts = mdLinks(m[3]).map((l) => decodeURIComponent(l.href).replace(/^concepts\//, '').replace(/\.md$/, ''));
-    lectures.push({
-      id: m[1],
-      title: vid ? vid.label : m[2].trim(),
-      url: vid ? vid.href : '',
-      concepts,
-    });
+    lectures.push({ id: m[1], title: vid ? vid.label : m[2].trim(), url: vid ? vid.href : '', concepts });
   }
   return { tracks, lectures };
 }
 
+function copyKatexVendor(outDir) {
+  const katexDist = dirname(require.resolve('katex/dist/katex.min.css'));
+  const dst = join(outDir, 'vendor', 'katex');
+  const fontsDst = join(dst, 'fonts');
+  mkdirSync(fontsDst, { recursive: true });
+  copyFileSync(join(katexDist, 'katex.min.css'), join(dst, 'katex.min.css'));
+  for (const f of readdirSync(join(katexDist, 'fonts'))) {
+    if (f.endsWith('.woff2')) copyFileSync(join(katexDist, 'fonts', f), join(fontsDst, f));
+  }
+}
+
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1b3b6f"/>
-  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="40" fill="#fcfbf9">λ</text>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1b365d"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="38" fill="#faf9f5">λ</text>
 </svg>
 `;
 
@@ -171,388 +200,366 @@ const INDEX_HTML = `<!doctype html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>MIT 18.06 Linear Algebra — Interactive Knowledge Graph &amp; DAG Reader</title>
-  <meta name="description" content="Interactive prerequisite DAG and 30-concept KaTeX reader for Gilbert Strang's MIT 18.06 Linear Algebra (Spring 2010), with 66 verified dependency edges and 35 MIT OCW video links." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="MIT 18.06 Linear Algebra — Interactive Knowledge Graph" />
-  <meta property="og:description" content="Explore Gilbert Strang's MIT 18.06 as an interactive 30-node prerequisite DAG with live ancestor/descendant highlighting, KaTeX derivations, and MIT OCW lectures." />
-  <meta property="og:url" content="https://yuze-li2026.github.io/linear-algebra-map/" />
+  <title>MIT 18.06 · Linear Algebra</title>
+  <meta name="description" content="30 structured Chinese study notes and prerequisite DAG for Gilbert Strang's MIT 18.06 Linear Algebra (Spring 2010), pre-rendered with KaTeX." />
   <link rel="canonical" href="https://yuze-li2026.github.io/linear-algebra-map/" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "MIT 18.06 Linear Algebra Knowledge Graph (Gilbert Strang)",
-    "description": "Interactive 30-concept prerequisite DAG and self-contained Chinese study notes with derivations, worked examples, and 35 MIT OCW Spring 2010 lecture links.",
-    "url": "https://yuze-li2026.github.io/linear-algebra-map/",
-    "isAccessibleForFree": true,
-    "inLanguage": ["zh-CN", "en"],
-    "license": "https://opensource.org/licenses/MIT",
-    "provider": { "@type": "Person", "name": "Yuze Li", "url": "https://yuze-li2026.github.io/" },
-    "codeRepository": "https://github.com/Yuze-Li2026/linear-algebra-map"
-  }
-  </script>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <a class="brand" href="#/">
-        <span class="brand-mark">λ</span>
-        <span class="brand-text">
-          <strong>MIT 18.06</strong>
-          <small data-i18n="subtitle">线性代数知识图谱</small>
-        </span>
+      <button id="menu-btn" class="text-btn menu-btn" type="button">目录</button>
+      <a class="book-title" href="#/concept/%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E5%87%A0%E4%BD%95">
+        <span class="book-num">MIT 18.06</span>
+        <span class="book-sep">·</span>
+        <span data-i18n="bookName">线性代数笔记</span>
       </a>
-      <nav class="eco-crumbs" aria-label="Links">
-        <a href="https://yuze-li2026.github.io/" target="_blank" rel="noopener">Yuze Li</a>
-        <span>/</span>
-        <a href="https://yuze-li2026.github.io/discrete-mathematics/" target="_blank" rel="noopener">6.042J</a>
-        <span>/</span>
-        <a href="https://yuze-li2026.github.io/machine-learning-dojo/" target="_blank" rel="noopener">ML Dojo</a>
-      </nav>
     </div>
+    <nav class="topbar-nav">
+      <button id="mode-notes" class="nav-tab active" type="button" data-i18n="tabNotes">正文阅读</button>
+      <button id="mode-graph" class="nav-tab" type="button" data-i18n="tabGraph">依赖图谱</button>
+      <button id="lectures-btn" class="nav-tab" type="button" data-i18n="tabVideos">35 讲视频</button>
+    </nav>
     <div class="topbar-right">
-      <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder="搜索 30 个线性代数概念… (/)" />
-      <button id="lectures-btn" class="pill-btn" type="button" data-i18n="lecturesBtn">35 讲视频索引</button>
-      <button id="lang-btn" class="pill-btn" type="button">EN</button>
-      <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">◐</button>
-      <a class="pill-btn" href="https://github.com/Yuze-Li2026/linear-algebra-map" target="_blank" rel="noopener">GitHub</a>
+      <button id="lang-btn" class="text-btn" type="button">EN</button>
+      <span class="dot">·</span>
+      <button id="theme-btn" class="text-btn" type="button" aria-label="Theme">◐</button>
+      <span class="dot">·</span>
+      <a class="text-link" href="https://github.com/Yuze-Li2026/linear-algebra-map" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
-  <div class="tracks-bar">
-    <span class="tracks-label" data-i18n="tracksLabel">学习路径高亮</span>
-    <div id="tracks-pills" class="tracks-pills"></div>
-    <div class="mastery-stat">
-      <span data-i18n="mastered">已掌握</span>
-      <strong id="mastery-count">0 / 30</strong>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <section class="graph-pane" aria-label="Interactive prerequisite DAG">
-      <div class="graph-hud">
-        <div class="legend">
-          <span class="leg"><i class="dot sel"></i><span data-i18n="legSel">当前选中</span></span>
-          <span class="leg"><i class="dot pre"></i><span data-i18n="legPre">前置依赖链</span></span>
-          <span class="leg"><i class="dot suc"></i><span data-i18n="legSuc">解锁后续概念</span></span>
-          <span class="leg"><i class="dot done"></i><span data-i18n="legDone">已掌握</span></span>
-        </div>
-        <div class="zoom-controls">
-          <button id="zoom-out" class="icon-btn" type="button" title="Zoom out">−</button>
-          <button id="zoom-fit" class="pill-btn" type="button" data-i18n="fitBtn">重置视图</button>
-          <button id="zoom-in" class="icon-btn" type="button" title="Zoom in">+</button>
-        </div>
+  <div id="notes-view" class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Concepts">
+      <div class="side-search">
+        <input id="search-input" type="search" autocomplete="off" placeholder="筛选 30 个概念…" />
       </div>
-      <div id="graph-viewport" class="graph-viewport">
-        <svg id="dag-svg" class="dag-svg"></svg>
+      <div class="side-meta">
+        <span data-i18n="conceptsLabel">30 个概念</span>
+        <span id="mastery-count" class="mono">0 / 30</span>
       </div>
-    </section>
-
-    <aside id="reader-pane" class="reader-pane" aria-label="Concept reader">
-      <div id="reader-content" class="reader-content"></div>
+      <nav id="concept-nav"></nav>
     </aside>
+
+    <main id="reader" class="reader" tabindex="-1"></main>
   </div>
+
+  <section id="graph-view" class="graph-view" hidden>
+    <div class="graph-toolbar">
+      <div id="track-links" class="track-links"></div>
+      <div class="graph-controls">
+        <button id="zoom-out" class="text-btn" type="button">−</button>
+        <button id="zoom-fit" class="text-btn" type="button" data-i18n="fitBtn">重置</button>
+        <button id="zoom-in" class="text-btn" type="button">+</button>
+      </div>
+    </div>
+    <div id="graph-viewport" class="graph-viewport">
+      <svg id="dag-svg" class="dag-svg"></svg>
+    </div>
+    <div id="graph-status" class="graph-status"></div>
+  </section>
 
   <dialog id="lectures-dialog" class="modal">
     <div class="modal-head">
-      <h2 data-i18n="modalTitle">MIT 18.06 (Spring 2010) 35 讲课程视频索引</h2>
-      <form method="dialog"><button class="icon-btn" aria-label="Close">✕</button></form>
+      <strong data-i18n="modalTitle">MIT 18.06 (Spring 2010) 课程视频索引</strong>
+      <form method="dialog"><button class="text-btn" aria-label="Close">✕</button></form>
     </div>
     <div id="lectures-table-wrap" class="modal-body"></div>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>
 `;
 
 const STYLES_CSS = `:root {
-  --bg: #fcfbf9;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --subtle: #f4f1ea;
-  --border: #e4dfd5;
-  --ink: #14181f;
-  --ink-2: #4b5563;
-  --ink-3: #6b7280;
-  --accent: #1b3b6f;
-  --accent-soft: #eaf0f8;
-  --teal: #0f766e;
-  --teal-soft: #e6f4f1;
-  --terra: #9a3412;
-  --terra-soft: #fdf0eb;
-  --edge: #cbd5e1;
-  --font-serif: Georgia, 'Noto Serif SC', 'Songti SC', serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tint: #f3f0e8;
+  --rule: #e4dfd4;
+  --ink: #1a1917;
+  --ink-2: #57534e;
+  --ink-3: #857f76;
+  --accent: #1b365d;
+  --teal: #1d5b54;
+  --burgundy: #7c2d12;
+  --edge: #d1cbc0;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif SC", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="dark"] {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --subtle: #1c222b;
-  --border: #30363d;
-  --ink: #e6edf3;
-  --ink-2: #9da7b3;
-  --ink-3: #7d8590;
-  --accent: #6ba3ff;
-  --accent-soft: rgba(107, 163, 255, 0.16);
-  --teal: #34d399;
-  --teal-soft: rgba(52, 211, 153, 0.15);
-  --terra: #f59e0b;
-  --terra-soft: rgba(245, 158, 11, 0.16);
-  --edge: #3b4452;
+  --bg: #121418;
+  --surface: #181b21;
+  --tint: #1b1f27;
+  --rule: #282d37;
+  --ink: #e7e5e0;
+  --ink-2: #a8a39b;
+  --ink-3: #78736b;
+  --accent: #8fb4e8;
+  --teal: #6cc5b8;
+  --burgundy: #e09f6d;
+  --edge: #353c48;
 }
 
 * { box-sizing: border-box; }
 body {
-  margin: 0; height: 100vh; display: flex; flex-direction: column;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: 14.5px; line-height: 1.7;
-  overflow: hidden;
+  margin: 0;
+  border-top: 2px solid var(--accent);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+}
+a:hover { text-decoration-color: currentColor; }
+.mono { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
 
 .topbar {
-  height: 54px; padding: 0 16px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 30;
+  height: 52px; padding: 0 24px;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none !important; }
-.brand-mark {
-  width: 32px; height: 32px; border-radius: 8px;
-  background: var(--accent); color: #fcfbf9;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 20px;
+.topbar-left, .topbar-right, .topbar-nav { display: flex; align-items: center; gap: 12px; }
+.book-title {
+  font-family: var(--font-serif); font-size: 16px; color: var(--ink); text-decoration: none;
+  display: inline-flex; align-items: baseline; gap: 7px;
 }
-[data-theme="dark"] .brand-mark { color: #0d1117; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font-size: 14.5px; }
-.brand-text small { font-size: 11.5px; color: var(--ink-3); }
+.book-num { font-weight: 600; }
+.book-sep, .dot { color: var(--ink-3); opacity: 0.6; }
 
-.eco-crumbs {
-  display: flex; align-items: center; gap: 6px; margin-left: 10px; padding-left: 10px;
-  border-left: 1px solid var(--border); font-size: 12.2px; color: var(--ink-3); white-space: nowrap;
+.nav-tab {
+  background: none; border: none; padding: 15px 4px; font: inherit; font-size: 13.8px;
+  color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
 }
-.eco-crumbs a { color: var(--ink-2); }
+.nav-tab:hover { color: var(--ink); }
+.nav-tab.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
 
-.search-input {
-  width: 220px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px;
-  background: var(--subtle); color: var(--ink); font-size: 13px; outline: none;
+.text-btn, .text-link {
+  background: none; border: none; padding: 0; font: inherit; font-size: 13.5px;
+  color: var(--ink-2); cursor: pointer; text-decoration: none;
 }
-.search-input:focus { border-color: var(--accent); background: var(--surface); }
+.text-btn:hover, .text-link:hover { color: var(--ink); }
+.menu-btn { display: none; }
 
-.icon-btn, .pill-btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-  border-radius: 7px; cursor: pointer; font-size: 12.8px; height: 31px;
-  display: inline-flex; align-items: center; justify-content: center; padding: 0 10px;
-  text-decoration: none !important; white-space: nowrap;
+/* Reading-First Monograph Layout */
+.shell {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 256px minmax(0, 1fr);
+  min-height: calc(100vh - 54px);
 }
-.icon-btn { width: 31px; padding: 0; font-size: 15px; }
-.icon-btn:hover, .pill-btn:hover { background: var(--subtle); border-color: var(--accent); color: var(--accent); }
+.sidebar {
+  border-right: 1px solid var(--rule);
+  padding: 18px 14px 40px;
+  position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
+}
+.side-search input {
+  width: 100%; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 5px;
+  background: var(--surface); color: var(--ink); font-size: 13px; outline: none; margin-bottom: 12px;
+}
+.side-search input:focus { border-color: var(--accent); }
+.side-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 6px 8px; margin-bottom: 10px; border-bottom: 1px solid var(--rule);
+  font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase;
+}
+.layer-group { margin-bottom: 12px; }
+.layer-label {
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); padding: 2px 6px;
+}
+.nav-item {
+  display: flex; align-items: baseline; gap: 6px; padding: 5px 7px; border-radius: 5px;
+  font-size: 13.4px; color: var(--ink-2); text-decoration: none; line-height: 1.4;
+}
+.nav-item:hover { color: var(--ink); background: var(--tint); }
+.nav-item.active { color: var(--accent); font-weight: 600; background: var(--tint); }
+.nav-check { margin-left: auto; color: var(--accent); font-size: 11.5px; }
 
-.tracks-bar {
-  flex-shrink: 0; padding: 7px 16px; background: var(--subtle); border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 10px; overflow-x: auto;
+.reader {
+  max-width: 780px; width: 100%; margin: 0 auto;
+  padding: 36px 46px 84px; min-width: 0;
 }
-.tracks-label { font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; white-space: nowrap; }
-.tracks-pills { display: flex; gap: 6px; flex-wrap: nowrap; }
-.track-pill {
-  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-  border-radius: 99px; padding: 3px 11px; font-size: 12.2px; cursor: pointer; white-space: nowrap;
+.concept-head {
+  padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
 }
-.track-pill:hover { border-color: var(--accent); color: var(--accent); }
-.track-pill.active { background: var(--accent); border-color: var(--accent); color: #fcfbf9; }
-[data-theme="dark"] .track-pill.active { color: #0d1117; }
-.mastery-stat { margin-left: auto; font-size: 12.2px; color: var(--ink-2); white-space: nowrap; padding-left: 12px; }
-.mastery-stat strong { color: var(--teal); font-family: var(--font-mono); margin-left: 4px; }
+.concept-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+.concept-head h1 { font-family: var(--font-serif); font-size: 29px; font-weight: 600; margin: 0 0 3px; line-height: 1.25; }
+.concept-en { font-size: 14px; color: var(--ink-3); }
+.head-actions { display: flex; gap: 14px; font-size: 13px; flex-shrink: 0; padding-top: 6px; }
+.head-actions button, .head-actions a {
+  background: none; border: none; padding: 0; font: inherit; color: var(--ink-2); cursor: pointer; text-decoration: none;
+}
+.head-actions button:hover, .head-actions a:hover { color: var(--accent); }
+.head-actions button.done { color: var(--accent); font-weight: 600; }
 
-.workspace {
-  flex: 1; min-height: 0;
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.95fr);
+.def-lead {
+  border-left: 2.5px solid var(--accent); background: var(--tint);
+  padding: 12px 18px; margin: 0 0 24px; font-size: 15.5px;
 }
+.def-lead p:last-child { margin-bottom: 0; }
 
-.graph-pane {
-  position: relative; display: flex; flex-direction: column;
-  border-right: 1px solid var(--border); background: var(--bg); min-width: 0; min-height: 0;
+/* Compact Local Dependency Matrix inside Reader */
+.dep-strip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  padding: 14px 0; margin-bottom: 26px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  font-size: 13.8px;
 }
-.graph-hud {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--surface);
-  flex-wrap: wrap;
+.dep-col-label {
+  font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.03em; margin-bottom: 6px;
 }
-.legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
-.leg { display: inline-flex; align-items: center; gap: 5px; }
-.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.dot.sel { background: var(--terra); }
-.dot.pre { background: var(--accent); }
-.dot.suc { background: var(--teal); }
-.dot.done { background: #16a34a; border-radius: 50%; }
-.zoom-controls { display: flex; gap: 6px; }
+.dep-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.dep-links a { text-decoration: underline; }
+.dep-links .primary-dep { font-weight: 600; }
 
-.graph-viewport {
-  flex: 1; min-height: 0; overflow: hidden; cursor: grab; position: relative;
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 22px 22px;
+.sec { margin-bottom: 28px; }
+.sec h2 {
+  font-family: var(--font-serif); font-size: 18.5px; font-weight: 600;
+  margin: 0 0 12px; color: var(--ink);
 }
+.md p { margin: 0 0 14px; }
+.md ul, .md ol { padding-left: 22px; margin: 0 0 14px; }
+.math-display { overflow-x: auto; padding: 8px 0; margin: 12px 0; text-align: center; }
+.katex { font-size: 1.04em; }
+
+.lec-row { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
+
+/* Full-Width Clean Paper DAG View */
+.graph-view {
+  display: flex; flex-direction: column; height: calc(100vh - 54px); background: var(--bg);
+}
+.graph-view[hidden] { display: none; }
+.graph-toolbar {
+  padding: 10px 24px; border-bottom: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.track-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.2px; }
+.track-btn {
+  background: none; border: none; padding: 0 0 2px; font: inherit; color: var(--ink-2);
+  cursor: pointer; border-bottom: 1.5px solid transparent;
+}
+.track-btn:hover { color: var(--ink); }
+.track-btn.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+.graph-controls { display: flex; gap: 12px; }
+
+.graph-viewport { flex: 1; min-height: 0; overflow: hidden; cursor: grab; }
 .graph-viewport:active { cursor: grabbing; }
 .dag-svg { width: 100%; height: 100%; display: block; user-select: none; }
 
-.dag-edge { fill: none; stroke: var(--edge); stroke-width: 1.5; transition: opacity 0.18s, stroke 0.18s; }
+.dag-edge { fill: none; stroke: var(--edge); stroke-width: 1.3; transition: opacity 0.15s; }
 .dag-edge.secondary { stroke-dasharray: 4 3; }
-.dag-edge.dim { opacity: 0.14; }
-.dag-edge.pre { stroke: var(--accent); stroke-width: 2.3; opacity: 0.95; }
-.dag-edge.suc { stroke: var(--teal); stroke-width: 2.3; opacity: 0.95; }
-.dag-edge.track { stroke: var(--terra); stroke-width: 2.6; opacity: 0.95; }
+.dag-edge.dim { opacity: 0.16; }
+.dag-edge.pre { stroke: var(--accent); stroke-width: 2; opacity: 0.95; }
+.dag-edge.suc { stroke: var(--teal); stroke-width: 2; opacity: 0.95; }
+.dag-edge.track { stroke: var(--burgundy); stroke-width: 2.2; opacity: 0.95; }
 
-.dag-node { cursor: pointer; transition: opacity 0.18s; }
-.dag-node.dim { opacity: 0.25; }
-.dag-node rect.card {
-  fill: var(--surface); stroke: var(--border); stroke-width: 1.4; rx: 8;
-}
-.dag-node:hover rect.card { stroke: var(--accent); stroke-width: 2; }
-.dag-node.selected rect.card { fill: var(--terra-soft); stroke: var(--terra); stroke-width: 2.4; }
-.dag-node.pre rect.card { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
-.dag-node.suc rect.card { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 2; }
-.dag-node.track rect.card { fill: var(--terra-soft); stroke: var(--terra); stroke-width: 2; }
-.dag-node text.title { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
-.dag-node text.sub { fill: var(--ink-3); font-size: 10px; font-family: var(--font-mono); }
+.dag-node { cursor: pointer; transition: opacity 0.15s; }
+.dag-node.dim { opacity: 0.28; }
+.dag-node rect.card { fill: var(--surface); stroke: var(--rule); stroke-width: 1.2; rx: 6; }
+.dag-node:hover rect.card { stroke: var(--accent); stroke-width: 1.8; }
+.dag-node.selected rect.card { fill: var(--tint); stroke: var(--burgundy); stroke-width: 2; }
+.dag-node.pre rect.card { fill: var(--tint); stroke: var(--accent); stroke-width: 1.6; }
+.dag-node.suc rect.card { fill: var(--tint); stroke: var(--teal); stroke-width: 1.6; }
+.dag-node.track rect.card { fill: var(--tint); stroke: var(--burgundy); stroke-width: 1.8; }
+.dag-node text.title { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
+.dag-node text.sub { fill: var(--ink-3); font-size: 10.5px; font-family: var(--font-mono); }
 
-.reader-pane {
-  background: var(--surface); overflow-y: auto; min-width: 0; min-height: 0;
+.graph-status {
+  padding: 10px 24px; border-top: 1px solid var(--rule); background: var(--surface);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13.8px;
 }
-.reader-content { padding: 22px 26px 48px; }
-.concept-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
-}
-.concept-kicker { font-family: var(--font-mono); font-size: 11.5px; color: var(--teal); margin-bottom: 3px; }
-.concept-head h1 { font-family: var(--font-serif); font-size: 24px; margin: 0 0 2px; line-height: 1.25; }
-.concept-en { font-size: 13px; color: var(--ink-3); }
 
-.mastery-btn {
-  border: 1px solid var(--border); background: var(--subtle); color: var(--ink);
-  border-radius: 8px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; flex-shrink: 0;
-}
-.mastery-btn.done { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); font-weight: 600; }
-
-.sec-block { margin-bottom: 20px; }
-.sec-label {
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
-}
-.def-box {
-  background: var(--subtle); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
-  padding: 11px 14px; font-size: 14.8px;
-}
-.math-block { overflow-x: auto; padding: 6px 0; margin: 10px 0; text-align: center; }
-
-.chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
-.concept-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 99px; font-size: 12.6px; cursor: pointer;
-  border: 1px solid var(--border); background: var(--subtle); color: var(--ink);
-}
-.concept-chip.pre { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.concept-chip.suc { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
-.concept-chip.lec { background: var(--surface); border-color: var(--border); color: var(--ink); }
-.concept-chip:hover { filter: brightness(0.95); text-decoration: none; }
-
-.md-body p { margin: 0 0 11px; }
-.md-body ul, .md-body ol { padding-left: 20px; margin: 0 0 11px; }
-
+/* Modal */
 .modal {
-  border: 1px solid var(--border); border-radius: 12px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0;
   background: var(--surface); color: var(--ink);
-  width: min(820px, 94vw); max-height: 82vh; overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  width: min(760px, 92vw); max-height: 80vh; overflow: hidden;
 }
-.modal::backdrop { background: rgba(0,0,0,0.45); }
-.modal-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 18px; border-bottom: 1px solid var(--border);
-}
-.modal-head h2 { margin: 0; font-size: 16.5px; font-family: var(--font-serif); }
-.modal-body { padding: 14px 18px 22px; overflow-y: auto; max-height: calc(82vh - 60px); }
-.lec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.lec-table th, .lec-table td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-.lec-table th { background: var(--subtle); font-size: 12px; color: var(--ink-2); }
+.modal::backdrop { background: rgba(15, 18, 24, 0.5); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--rule); }
+.modal-body { padding: 12px 18px 20px; overflow-y: auto; max-height: calc(80vh - 52px); }
+.lec-table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
+.lec-table th, .lec-table td { border-bottom: 1px solid var(--rule); padding: 8px 10px; text-align: left; }
+.lec-table th { font-weight: 600; color: var(--ink-2); }
 
-@media (max-width: 980px) {
-  body { height: auto; overflow: auto; }
-  .eco-crumbs { display: none; }
-  .workspace { grid-template-columns: 1fr; }
-  .graph-pane { height: 54vh; border-right: none; border-bottom: 1px solid var(--border); }
-  .reader-pane { overflow: visible; }
-  .search-input { width: 145px; }
+@media (max-width: 860px) {
+  .menu-btn { display: inline; }
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; left: 0; top: 52px; bottom: 0; width: 268px; z-index: 40;
+    background: var(--bg); transform: translateX(-100%); transition: transform 0.2s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .reader { padding: 24px 20px 64px; }
+  .dep-strip { grid-template-columns: 1fr; }
 }
 `;
 
-const APP_JS = `const STORAGE_DONE = 'la1806_done_v1';
-const STORAGE_THEME = 'la1806_theme_v1';
-const STORAGE_LANG = 'la1806_lang_v1';
+const APP_JS = `const K_DONE = 'la1806_done_v1';
+const K_THEME = 'la1806_theme_v1';
+const K_LANG = 'la1806_lang_v1';
 
 const I18N = {
   zh: {
-    subtitle: '线性代数知识图谱',
-    lecturesBtn: '35 讲视频索引',
-    tracksLabel: '学习路径',
-    allTrack: '全部概念',
-    mastered: '已掌握',
-    legSel: '当前选中',
-    legPre: '前置依赖链',
-    legSuc: '后续解锁',
-    legDone: '已掌握',
+    bookName: '线性代数笔记',
+    tabNotes: '正文阅读',
+    tabGraph: '依赖图谱',
+    tabVideos: '35 讲视频',
+    conceptsLabel: '30 个概念',
     fitBtn: '重置视图',
-    modalTitle: 'MIT 18.06 (Spring 2010) 35 讲课程视频索引',
-    searchPlaceholder: '搜索 30 个线性代数概念… (/)',
-    secDef: '一句话定义',
-    secFormulas: '核心公式',
-    secDeriv: '推导与说明',
-    secEx: '例题与检验',
-    secPre: '直接前置依赖',
-    secSuc: '后续解锁概念',
-    secSum: '简要总结',
-    secLec: 'MIT OCW 课程资料',
+    modalTitle: 'MIT 18.06 (Spring 2010) 35 讲视频索引',
+    searchPh: '筛选 30 个概念…',
+    allTrack: '全部',
+    prereq: '前置依赖',
+    next: '后续概念',
+    none: '起点概念',
+    endCap: '综合收束概念',
+    formulas: '核心公式',
+    derivation: '推导与说明',
+    example: '例题与检验',
+    summary: '简要总结',
+    ocw: 'MIT OCW 课程资料',
     markDone: '标记已掌握',
     markedDone: '✓ 已掌握',
-    depthPrefix: '依赖深度 L',
-    none: '无（起点概念）',
-    noSuc: '终极综合概念',
-    sourceBtn: 'GitHub 源码',
+    openNote: '阅读该篇笔记 →',
+    viewInDag: '在图谱中定位',
+    source: 'GitHub',
   },
   en: {
-    subtitle: 'Linear Algebra Knowledge Graph',
-    lecturesBtn: '35 OCW Lectures',
-    tracksLabel: 'Study Tracks',
-    allTrack: 'All Concepts',
-    mastered: 'Mastered',
-    legSel: 'Selected',
-    legPre: 'Prerequisites',
-    legSuc: 'Unlocked Next',
-    legDone: 'Mastered',
+    bookName: 'Linear Algebra',
+    tabNotes: 'Notes',
+    tabGraph: 'DAG Graph',
+    tabVideos: '35 Lectures',
+    conceptsLabel: '30 Concepts',
     fitBtn: 'Reset View',
-    modalTitle: 'MIT 18.06 (Spring 2010) — 35 Lecture Video Index',
-    searchPlaceholder: 'Search 30 linear algebra concepts… (/)',
-    secDef: 'One-Sentence Definition',
-    secFormulas: 'Canonical Formulas',
-    secDeriv: 'Derivation & Notes',
-    secEx: 'Worked Example',
-    secPre: 'Direct Prerequisites',
-    secSuc: 'Unlocked Concepts',
-    secSum: 'Key Takeaway',
-    secLec: 'MIT OCW Resources',
+    modalTitle: 'MIT 18.06 (Spring 2010) — 35 OCW Lectures',
+    searchPh: 'Filter 30 concepts…',
+    allTrack: 'All',
+    prereq: 'Prerequisites',
+    next: 'Unlocks Next',
+    none: 'Root concept',
+    endCap: 'Capstone concept',
+    formulas: 'Canonical Equations',
+    derivation: 'Derivation & Notes',
+    example: 'Worked Example',
+    summary: 'Summary',
+    ocw: 'MIT OCW Lectures',
     markDone: 'Mark Mastered',
     markedDone: '✓ Mastered',
-    depthPrefix: 'Depth Layer L',
-    none: 'None (Root Concept)',
-    noSuc: 'Capstone Concept',
-    sourceBtn: 'View Source',
+    openNote: 'Open Concept Note →',
+    viewInDag: 'Locate in DAG',
+    source: 'GitHub',
   },
 };
 
@@ -561,29 +568,117 @@ let byId = new Map();
 let adjPre = new Map();
 let adjSuc = new Map();
 let selectedId = '奇异值分解';
+let mode = 'notes';
 let activeTrackIdx = -1;
-let searchQuery = '';
-let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
-let lang = localStorage.getItem(STORAGE_LANG) || 'zh';
-let theme = localStorage.getItem(STORAGE_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+let filterQuery = '';
+let doneSet = new Set(JSON.parse(localStorage.getItem(K_DONE) || '[]'));
+let lang = localStorage.getItem(K_LANG) || 'zh';
+let theme = localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-// Pan / zoom state
-let vb = { x: -20, y: -20, w: 1500, h: 860 };
+let vb = { x: 0, y: 0, w: 2200, h: 720 };
 let initVb = { ...vb };
-let dragState = null;
+let drag = null;
 
-function t(k) { return (I18N[lang] || I18N.zh)[k] || k; }
-function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+const t = (k) => (I18N[lang] || I18N.zh)[k] || k;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(STORAGE_THEME, theme);
-}
+function applyTheme() { document.documentElement.setAttribute('data-theme', theme); localStorage.setItem(K_THEME, theme); }
 function applyLang() {
-  localStorage.setItem(STORAGE_LANG, lang);
-  document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中';
-  document.getElementById('search-input').placeholder = t('searchPlaceholder');
+  localStorage.setItem(K_LANG, lang);
+  document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.getElementById('search-input').placeholder = t('searchPh');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+}
+
+function updateMastery() {
+  const n = data.nodes.filter((x) => doneSet.has(x.id)).length;
+  document.getElementById('mastery-count').textContent = \`\${n} / \${data.nodes.length}\`;
+}
+
+function renderSidebar() {
+  const q = filterQuery.trim().toLowerCase();
+  const layers = new Map();
+  for (const n of data.nodes) {
+    if (q && !n.searchText.toLowerCase().includes(q)) continue;
+    if (!layers.has(n.depth)) layers.set(n.depth, []);
+    layers.get(n.depth).push(n);
+  }
+  let html = '';
+  for (const [depth, items] of layers) {
+    html += \`<div class="layer-group"><div class="layer-label">L\${depth}</div>\`;
+    for (const n of items) {
+      html += \`<a class="nav-item \${n.id === selectedId ? 'active' : ''}" href="#/concept/\${encodeURIComponent(n.id)}">
+        <span>\${esc(lang === 'en' ? n.nameEn : n.name)}</span>
+        \${doneSet.has(n.id) ? '<span class="nav-check">✓</span>' : ''}
+      </a>\`;
+    }
+    html += '</div>';
+  }
+  document.getElementById('concept-nav').innerHTML = html;
+}
+
+function renderReader() {
+  const c = byId.get(selectedId) || data.nodes[0];
+  if (!c) return;
+  const isDone = doneSet.has(c.id);
+  const ghUrl = \`https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/\${encodeURI(c.file)}\`;
+
+  const preHtml = c.prereqs.length
+    ? c.prereqs.map((p) => \`<a class="\${p.primary ? 'primary-dep' : ''}" href="#/concept/\${encodeURIComponent(p.id)}">\${esc(lang === 'en' ? (byId.get(p.id)?.nameEn || p.id) : p.id)}</a>\`).join('')
+    : \`<span style="color:var(--ink-3)">\${t('none')}</span>\`;
+
+  const sucHtml = c.successors.length
+    ? c.successors.map((sid) => \`<a href="#/concept/\${encodeURIComponent(sid)}">\${esc(lang === 'en' ? (byId.get(sid)?.nameEn || sid) : sid)}</a>\`).join('')
+    : \`<span style="color:var(--ink-3)">\${t('endCap')}</span>\`;
+
+  document.getElementById('reader').innerHTML = \`
+    <header class="concept-head">
+      <div>
+        <div class="concept-meta">MIT 18.06 · L\${c.depth}</div>
+        <h1>\${esc(c.name)}</h1>
+        <div class="concept-en">\${esc(c.nameEn)}</div>
+      </div>
+      <div class="head-actions">
+        <button id="loc-dag-btn" type="button">\${t('viewInDag')}</button>
+        <button id="done-btn" class="\${isDone ? 'done' : ''}" type="button">\${isDone ? t('markedDone') : t('markDone')}</button>
+        <a href="\${ghUrl}" target="_blank" rel="noopener">\${t('source')} ↗</a>
+      </div>
+    </header>
+
+    <div class="def-lead md">\${c.definitionHtml}</div>
+
+    <div class="dep-strip">
+      <div>
+        <div class="dep-col-label">← \${t('prereq')}</div>
+        <div class="dep-links">\${preHtml}</div>
+      </div>
+      <div>
+        <div class="dep-col-label">\${t('next')} →</div>
+        <div class="dep-links">\${sucHtml}</div>
+      </div>
+    </div>
+
+    <section class="sec"><h2>\${t('formulas')}</h2><div class="md">\${c.formulasHtml}</div></section>
+    <section class="sec"><h2>\${t('derivation')}</h2><div class="md">\${c.derivationHtml}</div></section>
+    <section class="sec"><h2>\${t('example')}</h2><div class="md">\${c.exampleHtml}</div></section>
+    <section class="sec"><h2>\${t('summary')}</h2><div class="def-lead md">\${c.summaryHtml}</div></section>
+    <section class="sec">
+      <h2>\${t('ocw')}</h2>
+      <div class="lec-row">\${c.lectures.map((l) => \`<a href="\${esc(l.url)}" target="_blank" rel="noopener">\${esc(l.label)} ↗</a>\`).join('')}</div>
+    </section>
+  \`;
+
+  document.getElementById('done-btn').addEventListener('click', () => {
+    if (doneSet.has(c.id)) doneSet.delete(c.id);
+    else doneSet.add(c.id);
+    localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
+    updateMastery();
+    renderSidebar();
+    renderReader();
+  });
+  document.getElementById('loc-dag-btn').addEventListener('click', () => setMode('graph'));
+  document.title = \`\${c.name} · MIT 18.06\`;
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function ancestorsOf(id) {
@@ -597,7 +692,6 @@ function ancestorsOf(id) {
   }
   return seen;
 }
-
 function descendantsOf(id) {
   const seen = new Set();
   const stack = [...(adjSuc.get(id) || [])];
@@ -610,144 +704,68 @@ function descendantsOf(id) {
   return seen;
 }
 
-function renderMarkdownMath(md) {
-  const tokens = [];
-  const put = (h) => { const k = \`@@M\${tokens.length}@@\`; tokens.push(h); return k; };
-
-  let s = md.replace(/\\$\\$\\n([\\s\\S]*?)\\n\\$\\$/g, (_, tex) => {
-    const clean = tex.trim().replace(/\\\\cr\\b/g, '\\\\\\\\');
-    return put(\`<div class="math-block">\${katex.renderToString(clean, { displayMode: true, throwOnError: false })}</div>\`);
-  });
-  s = s.replace(/(?<!\\\\)\\$([^$\\n]+?)\\$/g, (_, tex) => {
-    return put(katex.renderToString(tex.trim(), { displayMode: false, throwOnError: false }));
-  });
-
-  let html = marked.parse(s, { gfm: true });
-  html = html.replace(/@@M(\\d+)@@/g, (_, idx) => tokens[Number(idx)] ?? '');
-
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  div.querySelectorAll('a[href]').forEach((a) => {
-    const href = a.getAttribute('href') || '';
-    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; return; }
-    const target = decodeURIComponent(href.split('#')[0]).replace(/^concepts\\//, '').replace(/\\.md$/, '');
-    if (byId.has(target)) {
-      a.setAttribute('href', \`#/concept/\${encodeURIComponent(target)}\`);
-    }
-  });
-  return div.innerHTML;
-}
-
-function layoutAndDrawDAG() {
+function drawDAG() {
   const svg = document.getElementById('dag-svg');
   const layers = new Map();
   for (const n of data.nodes) {
     if (!layers.has(n.depth)) layers.set(n.depth, []);
     layers.get(n.depth).push(n);
   }
-
-  const colW = 195;
-  const nodeW = 152;
-  const nodeH = 48;
-  const rowGap = 24;
-  const maxRows = Math.max(...[...layers.values()].map((arr) => arr.length));
-  const totalH = Math.max(540, maxRows * (nodeH + rowGap) + 80);
+  const colW = 225, nodeW = 182, nodeH = 48, rowGap = 24;
+  const maxRows = Math.max(...[...layers.values()].map((a) => a.length));
+  const totalH = Math.max(540, maxRows * (nodeH + rowGap) + 84);
   const totalW = layers.size * colW + 80;
 
   const pos = new Map();
-  const sortedDepths = [...layers.keys()].sort((a, b) => a - b);
-  sortedDepths.forEach((depth, colIdx) => {
-    const items = layers.get(depth);
-    const colH = items.length * nodeH + (items.length - 1) * rowGap;
+  const depths = [...layers.keys()].sort((a, b) => a - b);
+  depths.forEach((d, ci) => {
+    const arr = layers.get(d);
+    const colH = arr.length * nodeH + (arr.length - 1) * rowGap;
     const startY = (totalH - colH) / 2 + 16;
-    items.forEach((node, rowIdx) => {
-      pos.set(node.id, {
-        x: 40 + colIdx * colW,
-        y: startY + rowIdx * (nodeH + rowGap),
-      });
-    });
+    arr.forEach((n, ri) => pos.set(n.id, { x: 40 + ci * colW, y: startY + ri * (nodeH + rowGap) }));
   });
 
-  initVb = { x: 0, y: 0, w: totalW, h: totalH + 30 };
-  if (!svg.dataset.laidOut) {
-    vb = { ...initVb };
-    svg.dataset.laidOut = '1';
-  }
+  initVb = { x: 0, y: 0, w: totalW, h: totalH + 24 };
+  if (!svg.dataset.ready) { vb = { ...initVb }; svg.dataset.ready = '1'; }
   svg.setAttribute('viewBox', \`\${vb.x} \${vb.y} \${vb.w} \${vb.h}\`);
 
   const preSet = ancestorsOf(selectedId);
   const sucSet = descendantsOf(selectedId);
   const trackSet = activeTrackIdx >= 0 ? new Set(data.tracks[activeTrackIdx].steps) : null;
-  const q = searchQuery.trim().toLowerCase();
 
-  const matchesSearch = (n) => !q || n.name.toLowerCase().includes(q) || n.nameEn.toLowerCase().includes(q) || n.definition.toLowerCase().includes(q);
-
-  let out = \`<defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="currentColor" />
-    </marker>
-  </defs>\`;
-
-  // Depth layer headers
-  sortedDepths.forEach((depth, colIdx) => {
-    const x = 40 + colIdx * colW + nodeW / 2;
-    out += \`<text x="\${x}" y="22" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-family="var(--font-mono)">L\${depth}</text>\`;
+  let out = '';
+  depths.forEach((d, ci) => {
+    out += \`<text x="\${40 + ci * colW + nodeW / 2}" y="22" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-family="var(--font-mono)">L\${d}</text>\`;
   });
 
-  // Edges
   for (const e of data.edges) {
-    const p1 = pos.get(e.from);
-    const p2 = pos.get(e.to);
+    const p1 = pos.get(e.from), p2 = pos.get(e.to);
     if (!p1 || !p2) continue;
-    const x1 = p1.x + nodeW;
-    const y1 = p1.y + nodeH / 2;
-    const x2 = p2.x;
-    const y2 = p2.y + nodeH / 2;
+    const x1 = p1.x + nodeW, y1 = p1.y + nodeH / 2, x2 = p2.x, y2 = p2.y + nodeH / 2;
     const dx = Math.max(36, (x2 - x1) * 0.48);
-
     let cls = 'dag-edge' + (e.primary ? '' : ' secondary');
-    if (trackSet) {
-      cls += (trackSet.has(e.from) && trackSet.has(e.to)) ? ' track' : ' dim';
-    } else if (q) {
-      cls += ' dim';
-    } else if ((e.to === selectedId || preSet.has(e.to)) && (preSet.has(e.from) || e.from === selectedId)) {
-      cls += ' pre';
-    } else if ((e.from === selectedId || sucSet.has(e.from)) && (sucSet.has(e.to) || e.to === selectedId)) {
-      cls += ' suc';
-    } else {
-      cls += ' dim';
-    }
-
+    if (trackSet) cls += (trackSet.has(e.from) && trackSet.has(e.to)) ? ' track' : ' dim';
+    else if ((e.to === selectedId || preSet.has(e.to)) && (preSet.has(e.from) || e.from === selectedId)) cls += ' pre';
+    else if ((e.from === selectedId || sucSet.has(e.from)) && (sucSet.has(e.to) || e.to === selectedId)) cls += ' suc';
+    else cls += ' dim';
     out += \`<path class="\${cls}" d="M \${x1} \${y1} C \${x1 + dx} \${y1}, \${x2 - dx} \${y2}, \${x2} \${y2}" />\`;
   }
 
-  // Nodes
   for (const n of data.nodes) {
     const p = pos.get(n.id);
     let cls = 'dag-node';
-    if (q) {
-      cls += matchesSearch(n) ? (n.id === selectedId ? ' selected' : ' pre') : ' dim';
-    } else if (trackSet) {
-      if (n.id === selectedId) cls += ' selected';
-      else if (trackSet.has(n.id)) cls += ' track';
-      else cls += ' dim';
-    } else {
-      if (n.id === selectedId) cls += ' selected';
-      else if (preSet.has(n.id)) cls += ' pre';
-      else if (sucSet.has(n.id)) cls += ' suc';
-      else cls += ' dim';
-    }
+    if (trackSet) cls += n.id === selectedId ? ' selected' : trackSet.has(n.id) ? ' track' : ' dim';
+    else if (n.id === selectedId) cls += ' selected';
+    else if (preSet.has(n.id)) cls += ' pre';
+    else if (sucSet.has(n.id)) cls += ' suc';
+    else cls += ' dim';
 
     const label = lang === 'en' ? n.nameEn : n.name;
-    const shortLabel = label.length > 16 ? label.slice(0, 15) + '…' : label;
-    const sub = lang === 'en' ? n.name : \`L\${n.depth} · \${n.prereqs.length}→\${n.successors.length}\`;
-    const isDone = doneSet.has(n.id);
-
+    const shortL = label.length > 21 ? label.slice(0, 20) + '…' : label;
     out += \`<g class="\${cls}" data-id="\${esc(n.id)}" transform="translate(\${p.x}, \${p.y})">
       <rect class="card" width="\${nodeW}" height="\${nodeH}" />
-      <text class="title" x="11" y="21">\${esc(shortLabel)}</text>
-      <text class="sub" x="11" y="38">\${esc(sub.slice(0, 22))}</text>
-      \${isDone ? \`<circle cx="\${nodeW - 12}" cy="13" r="5" fill="#16a34a" />\` : ''}
+      <text class="title" x="11" y="21">\${esc(shortL)}</text>
+      <text class="sub" x="11" y="38">L\${n.depth} · \${n.prereqs.length}→\${n.successors.length}\${doneSet.has(n.id) ? ' · ✓' : ''}</text>
     </g>\`;
   }
 
@@ -755,261 +773,154 @@ function layoutAndDrawDAG() {
   svg.querySelectorAll('.dag-node').forEach((g) => {
     g.addEventListener('click', (ev) => {
       ev.stopPropagation();
+      selectedId = g.dataset.id;
+      drawDAG();
+      renderGraphStatus();
+    });
+    g.addEventListener('dblclick', (ev) => {
+      ev.stopPropagation();
       location.hash = \`#/concept/\${encodeURIComponent(g.dataset.id)}\`;
+      setMode('notes');
     });
   });
+  renderGraphStatus();
 }
 
-function renderReader() {
-  const c = byId.get(selectedId) || data.nodes[0];
+function renderGraphStatus() {
+  const c = byId.get(selectedId);
   if (!c) return;
-  const isDone = doneSet.has(c.id);
-  const ghUrl = \`https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/\${encodeURI(c.file)}\`;
-
-  const preChips = c.prereqs.length
-    ? c.prereqs.map((p) => \`<a class="concept-chip pre" href="#/concept/\${encodeURIComponent(p.id)}">\${p.primary ? '★ ' : ''}\${esc(lang === 'en' ? (byId.get(p.id)?.nameEn || p.id) : p.id)}</a>\`).join('')
-    : \`<span style="color:var(--ink-3);font-size:13px;">\${t('none')}</span>\`;
-
-  const sucChips = c.successors.length
-    ? c.successors.map((sid) => \`<a class="concept-chip suc" href="#/concept/\${encodeURIComponent(sid)}">\${esc(lang === 'en' ? (byId.get(sid)?.nameEn || sid) : sid)} →</a>\`).join('')
-    : \`<span style="color:var(--ink-3);font-size:13px;">\${t('noSuc')}</span>\`;
-
-  const lecChips = c.lectures
-    .map((l) => \`<a class="concept-chip lec" href="\${esc(l.url)}" target="_blank" rel="noopener">▶ \${esc(l.label)}</a>\`)
-    .join('');
-
-  document.getElementById('reader-content').innerHTML = \`
-    <div class="concept-head">
-      <div>
-        <div class="concept-kicker">\${t('depthPrefix')}\${c.depth} · MIT 18.06</div>
-        <h1>\${esc(c.name)}</h1>
-        <div class="concept-en">\${esc(c.nameEn)}</div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button id="mastery-btn" class="mastery-btn \${isDone ? 'done' : ''}" type="button">\${isDone ? t('markedDone') : t('markDone')}</button>
-        <a class="pill-btn" href="\${ghUrl}" target="_blank" rel="noopener">\${t('sourceBtn')}</a>
-      </div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secDef')}</div>
-      <div class="def-box md-body">\${renderMarkdownMath(c.definition)}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secPre')}</div>
-      <div class="chip-row">\${preChips}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secSuc')}</div>
-      <div class="chip-row">\${sucChips}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secFormulas')}</div>
-      <div class="md-body">\${renderMarkdownMath(c.formulas)}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secDeriv')}</div>
-      <div class="md-body">\${renderMarkdownMath(c.derivation)}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secEx')}</div>
-      <div class="md-body">\${renderMarkdownMath(c.example)}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secSum')}</div>
-      <div class="def-box md-body">\${renderMarkdownMath(c.summary)}</div>
-    </div>
-
-    <div class="sec-block">
-      <div class="sec-label">\${t('secLec')}</div>
-      <div class="chip-row">\${lecChips}</div>
-    </div>
+  document.getElementById('graph-status').innerHTML = \`
+    <div><strong>\${esc(lang === 'en' ? c.nameEn : c.name)}</strong> <span class="mono" style="margin-left:8px;">L\${c.depth} · \${c.prereqs.length} prereqs · \${c.successors.length} next</span></div>
+    <a href="#/concept/\${encodeURIComponent(c.id)}" id="open-note-link">\${t('openNote')}</a>
   \`;
-
-  document.getElementById('mastery-btn').addEventListener('click', () => {
-    if (doneSet.has(c.id)) doneSet.delete(c.id);
-    else doneSet.add(c.id);
-    localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
-    updateMasteryCount();
-    renderReader();
-    layoutAndDrawDAG();
-  });
-
-  document.title = \`\${c.name} · MIT 18.06 Knowledge Graph\`;
+  document.getElementById('open-note-link').addEventListener('click', () => setMode('notes'));
 }
 
 function renderTracks() {
-  const wrap = document.getElementById('tracks-pills');
-  let html = \`<button class="track-pill \${activeTrackIdx === -1 ? 'active' : ''}" data-idx="-1">\${t('allTrack')}</button>\`;
+  const wrap = document.getElementById('track-links');
+  let html = \`<button class="track-btn \${activeTrackIdx === -1 ? 'active' : ''}" data-i="-1">\${t('allTrack')}</button>\`;
   data.tracks.forEach((tr, i) => {
-    html += \`<button class="track-pill \${activeTrackIdx === i ? 'active' : ''}" data-idx="\${i}">\${esc(tr.title)}</button>\`;
+    html += \`<button class="track-btn \${activeTrackIdx === i ? 'active' : ''}" data-i="\${i}">\${esc(tr.title)}</button>\`;
   });
   wrap.innerHTML = html;
-  wrap.querySelectorAll('.track-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTrackIdx = Number(btn.dataset.idx);
-      if (activeTrackIdx >= 0 && data.tracks[activeTrackIdx].steps.length) {
-        selectedId = data.tracks[activeTrackIdx].steps[0];
-      }
+  wrap.querySelectorAll('.track-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      activeTrackIdx = Number(b.dataset.i);
+      if (activeTrackIdx >= 0 && data.tracks[activeTrackIdx].steps.length) selectedId = data.tracks[activeTrackIdx].steps[0];
       renderTracks();
-      layoutAndDrawDAG();
-      renderReader();
+      drawDAG();
     });
   });
 }
 
-function updateMasteryCount() {
-  const done = data.nodes.filter((n) => doneSet.has(n.id)).length;
-  document.getElementById('mastery-count').textContent = \`\${done} / \${data.nodes.length}\`;
+function setMode(nextMode) {
+  mode = nextMode;
+  document.getElementById('notes-view').hidden = (mode !== 'notes');
+  document.getElementById('graph-view').hidden = (mode !== 'graph');
+  document.getElementById('mode-notes').classList.toggle('active', mode === 'notes');
+  document.getElementById('mode-graph').classList.toggle('active', mode === 'graph');
+  if (mode === 'graph') drawDAG();
+  else { renderSidebar(); renderReader(); }
 }
 
 function setupPanZoom() {
   const vp = document.getElementById('graph-viewport');
   const svg = document.getElementById('dag-svg');
   const applyVb = () => svg.setAttribute('viewBox', \`\${vb.x} \${vb.y} \${vb.w} \${vb.h}\`);
-
-  vp.addEventListener('mousedown', (e) => {
-    if (e.target.closest('.dag-node')) return;
-    dragState = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
-  });
+  vp.addEventListener('mousedown', (e) => { if (!e.target.closest('.dag-node')) drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; });
   window.addEventListener('mousemove', (e) => {
-    if (!dragState) return;
+    if (!drag) return;
     const rect = svg.getBoundingClientRect();
-    const sx = vb.w / rect.width;
-    const sy = vb.h / rect.height;
-    vb.x = dragState.vx - (e.clientX - dragState.x) * sx;
-    vb.y = dragState.vy - (e.clientY - dragState.y) * sy;
+    vb.x = drag.vx - (e.clientX - drag.x) * (vb.w / rect.width);
+    vb.y = drag.vy - (e.clientY - drag.y) * (vb.h / rect.height);
     applyVb();
   });
-  window.addEventListener('mouseup', () => { dragState = null; });
-
+  window.addEventListener('mouseup', () => { drag = null; });
   vp.addEventListener('wheel', (e) => {
     e.preventDefault();
-    const factor = e.deltaY > 0 ? 1.1 : 0.9;
-    const cx = vb.x + vb.w / 2;
-    const cy = vb.y + vb.h / 2;
-    vb.w = Math.min(3200, Math.max(450, vb.w * factor));
-    vb.h = Math.min(2000, Math.max(280, vb.h * factor));
-    vb.x = cx - vb.w / 2;
-    vb.y = cy - vb.h / 2;
-    applyVb();
+    const f = e.deltaY > 0 ? 1.1 : 0.9;
+    const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+    vb.w = Math.min(3400, Math.max(520, vb.w * f));
+    vb.h = Math.min(2000, Math.max(300, vb.h * f));
+    vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVb();
   }, { passive: false });
-
-  document.getElementById('zoom-in').addEventListener('click', () => {
-    const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
-    vb.w *= 0.85; vb.h *= 0.85; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVb();
-  });
-  document.getElementById('zoom-out').addEventListener('click', () => {
-    const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
-    vb.w *= 1.18; vb.h *= 1.18; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVb();
-  });
-  document.getElementById('zoom-fit').addEventListener('click', () => {
-    vb = { ...initVb }; applyVb();
-  });
+  document.getElementById('zoom-in').addEventListener('click', () => { const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.w *= 0.85; vb.h *= 0.85; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVb(); });
+  document.getElementById('zoom-out').addEventListener('click', () => { const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.w *= 1.18; vb.h *= 1.18; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVb(); });
+  document.getElementById('zoom-fit').addEventListener('click', () => { vb = { ...initVb }; applyVb(); });
 }
 
 function renderLecturesModal() {
   const wrap = document.getElementById('lectures-table-wrap');
   wrap.innerHTML = \`<table class="lec-table">
-    <thead><tr><th>#</th><th>MIT OCW Lecture</th><th>Concepts</th></tr></thead>
+    <thead><tr><th>#</th><th>Lecture</th><th>Concepts</th></tr></thead>
     <tbody>
       \${data.lectures.map((l) => \`<tr>
-        <td style="font-family:var(--font-mono);">\${esc(l.id)}</td>
+        <td class="mono">\${esc(l.id)}</td>
         <td><a href="\${esc(l.url)}" target="_blank" rel="noopener">\${esc(l.title)}</a></td>
-        <td>\${l.concepts.length ? l.concepts.map((cid) => \`<a class="concept-chip" href="#/concept/\${encodeURIComponent(cid)}" data-close-modal="1">\${esc(cid)}</a>\`).join(' ') : '<span style="color:var(--ink-3)">Review</span>'}</td>
+        <td>\${l.concepts.length ? l.concepts.map((cid) => \`<a href="#/concept/\${encodeURIComponent(cid)}" data-close="1">\${esc(cid)}</a>\`).join(' · ') : '<span style="color:var(--ink-3)">Review</span>'}</td>
       </tr>\`).join('')}
     </tbody>
   </table>\`;
-  wrap.querySelectorAll('[data-close-modal]').forEach((a) => {
-    a.addEventListener('click', () => document.getElementById('lectures-dialog').close());
-  });
+  wrap.querySelectorAll('[data-close]').forEach((a) => a.addEventListener('click', () => { document.getElementById('lectures-dialog').close(); setMode('notes'); }));
 }
 
-function handleRoute() {
+function route() {
+  document.getElementById('sidebar').classList.remove('open');
   const m = location.hash.match(/^#\\/concept\\/(.+)$/);
   if (m) {
     const id = decodeURIComponent(m[1]);
     if (byId.has(id)) selectedId = id;
   }
-  layoutAndDrawDAG();
-  renderReader();
+  if (mode === 'graph') drawDAG();
+  else { renderSidebar(); renderReader(); }
 }
 
 async function init() {
   applyTheme();
   applyLang();
-
-  const res = await fetch('./data/graph.json');
+  const res = await fetch('./data/graph.json?v=2');
   data = await res.json();
-  for (const n of data.nodes) {
-    byId.set(n.id, n);
-    adjPre.set(n.id, []);
-    adjSuc.set(n.id, []);
-  }
-  for (const e of data.edges) {
-    adjPre.get(e.to)?.push(e.from);
-    adjSuc.get(e.from)?.push(e.to);
-  }
+  for (const n of data.nodes) { byId.set(n.id, n); adjPre.set(n.id, []); adjSuc.set(n.id, []); }
+  for (const e of data.edges) { adjPre.get(e.to)?.push(e.from); adjSuc.get(e.from)?.push(e.to); }
 
-  updateMasteryCount();
+  updateMastery();
   renderTracks();
   renderLecturesModal();
   setupPanZoom();
 
-  const search = document.getElementById('search-input');
-  search.addEventListener('input', () => {
-    searchQuery = search.value;
-    const hit = data.nodes.find((n) => n.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) || n.nameEn.toLowerCase().includes(searchQuery.trim().toLowerCase()));
-    if (hit && searchQuery.trim()) selectedId = hit.id;
-    layoutAndDrawDAG();
-    renderReader();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
-  });
-
+  document.getElementById('search-input').addEventListener('input', (e) => { filterQuery = e.target.value; renderSidebar(); });
+  document.getElementById('mode-notes').addEventListener('click', () => setMode('notes'));
+  document.getElementById('mode-graph').addEventListener('click', () => setMode('graph'));
   document.getElementById('lectures-btn').addEventListener('click', () => document.getElementById('lectures-dialog').showModal());
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
   document.getElementById('theme-btn').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
-  document.getElementById('lang-btn').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); renderTracks(); layoutAndDrawDAG(); renderReader(); });
+  document.getElementById('lang-btn').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); renderTracks(); route(); });
 
-  window.addEventListener('hashchange', handleRoute);
-  handleRoute();
+  window.addEventListener('hashchange', route);
+  route();
 }
 
 init();
 `;
 
 function buildLlmsTxt(nodes, edges) {
-  const lines = [
+  return [
     '# MIT 18.06 Linear Algebra Knowledge Graph (Gilbert Strang)',
     '',
-    `> Interactive ${nodes.length}-concept prerequisite DAG (${edges.length} verified dependency edges) and self-contained Chinese study notes for MIT 18.06 Linear Algebra (Spring 2010), with KaTeX derivations, worked examples, and 35 MIT OCW lecture links.`,
+    `- Online Reader & DAG: https://yuze-li2026.github.io/linear-algebra-map/`,
+    `- Repository: https://github.com/Yuze-Li2026/linear-algebra-map`,
+    `- Concepts: ${nodes.length} (${edges.length} verified edges)`,
     '',
-    '- Interactive DAG Explorer (GitHub Pages): https://yuze-li2026.github.io/linear-algebra-map/',
-    '- GitHub Repository: https://github.com/Yuze-Li2026/linear-algebra-map',
-    '- Portfolio Hub: https://yuze-li2026.github.io/',
-    '- License: MIT',
-    '',
-    '## Concepts by Topological Depth',
-  ];
-  for (const n of nodes) {
-    lines.push(`- [L${n.depth}] ${n.name} (${n.nameEn}): https://yuze-li2026.github.io/linear-algebra-map/#/concept/${encodeURIComponent(n.id)}`);
-  }
-  return lines.join('\n') + '\n';
+    ...nodes.map((n) => `- [L${n.depth}] ${n.name} (${n.nameEn})`),
+  ].join('\n') + '\n';
 }
 
 const { nodes, edges } = parseConcepts();
 const { tracks, lectures } = parseReadmeMetadata();
-
 if (existsSync(OUT_DIR)) rmSync(OUT_DIR, { recursive: true, force: true });
 mkdirSync(join(OUT_DIR, 'data'), { recursive: true });
 
+copyKatexVendor(OUT_DIR);
 writeFileSync(join(OUT_DIR, 'data', 'graph.json'), JSON.stringify({ nodes, edges, tracks, lectures }));
 writeFileSync(join(OUT_DIR, 'index.html'), INDEX_HTML);
 writeFileSync(join(OUT_DIR, 'styles.css'), STYLES_CSS);
@@ -1018,4 +929,5 @@ writeFileSync(join(OUT_DIR, 'favicon.svg'), FAVICON_SVG);
 writeFileSync(join(OUT_DIR, 'llms.txt'), buildLlmsTxt(nodes, edges));
 writeFileSync(join(OUT_DIR, '.nojekyll'), '');
 
-console.log(`[build-site] Built ${OUT_DIR} | concepts=${nodes.length} | edges=${edges.length} | tracks=${tracks.length} | lectures=${lectures.length}`);
+const katexHits = nodes.reduce((s, n) => s + ((n.formulasHtml + n.derivationHtml).match(/class="katex"/g) || []).length, 0);
+console.log(`[build-site] Zero-CDN 18.06 monograph built -> ${OUT_DIR} | concepts=${nodes.length} | edges=${edges.length} | pre-rendered KaTeX=${katexHits}`);

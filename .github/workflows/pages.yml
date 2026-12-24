@@ -1,4 +1,4 @@
-name: Deploy MIT 18.06 Interactive DAG to GitHub Pages
+name: Deploy MIT 18.06 Online Reader & DAG to GitHub Pages
 
 on:
   push:
@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check-notes.mjs
+      - run: npm install --no-save --no-audit --no-fund katex marked
       - run: node scripts/build-site.mjs --out _site
       - uses: actions/upload-pages-artifact@v5
         with:
