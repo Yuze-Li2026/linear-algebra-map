@@ -6,6 +6,8 @@ A structured **Obsidian knowledge graph** and **30 self-contained Chinese study 
 
 Every note includes a one-sentence definition, canonical formulas, mathematical derivations, verifiable worked examples, explicit prerequisite/successor graph links, and direct anchors to MIT OCW lecture videos and assignments.
 
+![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
+
 ## Five Study Tracks
 
 1. **Solving Linear Systems & Subspaces**: Geometry of Linear Equations → Gaussian Elimination → Vector Spaces → Column Space & Nullspace → Rank & Complete Solution → Basis & Dimension → Four Fundamental Subspaces.

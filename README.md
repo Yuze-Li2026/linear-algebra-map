@@ -6,6 +6,8 @@
 
 在 GitHub 上可以直接点击目录或笔记内的链接。在 Obsidian 中将仓库根目录作为库打开，使用局部图谱查看当前笔记的前后联系。
 
+![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
+
 ## 从这里开始
 
 | 学习目标 | 阅读顺序 |
