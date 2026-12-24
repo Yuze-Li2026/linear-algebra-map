@@ -43,7 +43,7 @@ e^{At} = S e^{\Lambda t} S^{-1},
 u(t) = c_1 e^{\lambda_1 t} x_1 + \cdots + c_n e^{\lambda_n t} x_n
 $$
 
-**渐近稳定。** 所有初值的连续时间解都趋于零，当且仅当所有特征值满足 $\operatorname{Re}\lambda_i\lt 0$。所有初值的离散时间解都趋于零，当且仅当所有 $|\lambda_i|\lt 1$。这两条结论也适用于不可对角化的矩阵。[Jordan 块](相似矩阵与Jordan标准形.md)会引入多项式因子，严格衰减的指数仍压过它，但位于稳定边界的较大 Jordan 块可使解无界。
+**渐近稳定。** 所有初值的连续时间解都趋于零，当且仅当所有特征值满足 $\operatorname{Re}\lambda_i\lt 0$。所有初值的离散时间解都趋于零，当且仅当所有 $|\lambda_i|\lt 1$。这两条结论也适用于不可对角化的矩阵。[Jordan 块](similar-matrices-and-jordan-form.md)会引入多项式因子，严格衰减的指数仍压过它，但位于稳定边界的较大 Jordan 块可使解无界。
 
 **二阶方程降为一阶系统。** 对常数 $b,c$，令 $u=(y,y')^T$，就可以将 $y''+by'+cy=0$ 改写为
 
@@ -67,11 +67,11 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [对角化](对角化.md)
+- **主要前置** [对角化](diagonalization.md)
 
 ## 后续概念
 
-- [Markov矩阵与稳态](Markov矩阵与稳态.md)
+- [Markov矩阵与稳态](markov-matrices-and-steady-state.md)
 
 ## 简要总结
 

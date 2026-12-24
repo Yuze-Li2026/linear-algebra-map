@@ -27,9 +27,9 @@ $$
 
 **正交子空间与正交补。** 子空间 $V,W$ 正交指 $V$ 中任何向量与 $W$ 中任何向量正交。若 $z\in V\cap W$，则 $z^Tz=0$，所以 $z=0$。若 $V\perp W$ 且 $V\oplus W=\mathbb{R}^n$，则 $W$ 是 $V$ 的正交补 $V^{\perp}$，维数满足 $\dim V + \dim W = n$，且每个向量有**唯一**分解 $x = v + w$（ $v\in V,\enspace w\in W$）。
 
-**行空间与零空间。** $Ax=0$ 的每个方程都是“ $x$ 与 $A$ 的某一行点积为零”，故 $N(A)$ 就是所有与行空间 $C(A^T)$ 正交的向量，即 $N(A)=C(A^T)^\perp$。同理 $N(A^T)=C(A)^{\perp}$。这就是[四个基本子空间](四个基本子空间.md)中“正交互补”的完整证明。
+**行空间与零空间。** $Ax=0$ 的每个方程都是“ $x$ 与 $A$ 的某一行点积为零”，故 $N(A)$ 就是所有与行空间 $C(A^T)$ 正交的向量，即 $N(A)=C(A^T)^\perp$。同理 $N(A^T)=C(A)^{\perp}$。这就是[四个基本子空间](four-fundamental-subspaces.md)中“正交互补”的完整证明。
 
-**正交基的优越性。** 若非零向量 $q_1,\dots,q_k$ 两两正交，则分解系数可以“逐个读取”： $x = c_1q_1+\cdots+c_kq_k$ 中 $c_i = \frac{q_i^T x}{q_i^T q_i}$，各系数互不干扰。这个性质正是[Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)与[傅里叶级数与正交基](傅里叶级数与正交基.md)的核心动机。
+**正交基的优越性。** 若非零向量 $q_1,\dots,q_k$ 两两正交，则分解系数可以“逐个读取”： $x = c_1q_1+\cdots+c_kq_k$ 中 $c_i = \frac{q_i^T x}{q_i^T q_i}$，各系数互不干扰。这个性质正是[Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)与[傅里叶级数与正交基](fourier-series-and-orthogonal-bases.md)的核心动机。
 
 ## 例题与检验
 
@@ -37,19 +37,19 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [向量空间与子空间](向量空间与子空间.md)
-- **其他前置** [线性无关、基与维数](线性无关、基与维数.md)
+- **主要前置** [向量空间与子空间](vector-spaces-and-subspaces.md)
+- **其他前置** [线性无关、基与维数](independence-basis-and-dimension.md)
 
 ## 后续概念
 
-- [投影](投影.md)
-- [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)
-- [傅里叶级数与正交基](傅里叶级数与正交基.md)
-- [对称矩阵与谱定理](对称矩阵与谱定理.md)
+- [投影](projections.md)
+- [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)
+- [傅里叶级数与正交基](fourier-series-and-orthogonal-bases.md)
+- [对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)
 
 ## 简要总结
 
-正交性给向量空间装上“直角坐标系”：正交补实现空间的干净切分，正交基让系数计算独立化。它是[投影](投影.md)与[最小二乘](最小二乘.md)的直接前提，也是[对称矩阵与谱定理](对称矩阵与谱定理.md)（正交特征向量）与傅里叶分析（正交函数系）的统一语言。
+正交性给向量空间装上“直角坐标系”：正交补实现空间的干净切分，正交基让系数计算独立化。它是[投影](projections.md)与[最小二乘](least-squares.md)的直接前提，也是[对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)（正交特征向量）与傅里叶分析（正交函数系）的统一语言。
 
 ## 课程资料
 

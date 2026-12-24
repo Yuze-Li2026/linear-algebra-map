@@ -54,8 +54,8 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [特征值与特征向量](特征值与特征向量.md)
-- **其他前置** [对角化](对角化.md)、[差分方程与矩阵指数](差分方程与矩阵指数.md)
+- **主要前置** [特征值与特征向量](eigenvalues-and-eigenvectors.md)
+- **其他前置** [对角化](diagonalization.md)、[差分方程与矩阵指数](differential-equations-and-exp-at.md)
 
 ## 后续概念
 

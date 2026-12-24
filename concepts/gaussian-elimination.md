@@ -63,19 +63,19 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [线性方程组的几何](线性方程组的几何.md)
+- **主要前置** [线性方程组的几何](geometry-of-linear-equations.md)
 
 ## 后续概念
 
-- [LU分解](LU分解.md)
-- [列空间与零空间](列空间与零空间.md)
-- [解的结构与秩](解的结构与秩.md)
-- [图与网络](图与网络.md)
-- [行列式](行列式.md)
+- [LU分解](lu-decomposition.md)
+- [列空间与零空间](column-space-and-nullspace.md)
+- [解的结构与秩](complete-solution-and-rank.md)
+- [图与网络](graphs-and-networks.md)
+- [行列式](determinants.md)
 
 ## 简要总结
 
-消元找出主元和自由变量，并把相容性判断与回代分开。记录消元乘数和换行过程就得到[LU分解](LU分解.md)。
+消元找出主元和自由变量，并把相容性判断与回代分开。记录消元乘数和换行过程就得到[LU分解](lu-decomposition.md)。
 
 ## 课程资料
 

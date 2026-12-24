@@ -62,17 +62,17 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [列空间与零空间](列空间与零空间.md)
-- **其他前置** [高斯消元](高斯消元.md)
+- **主要前置** [列空间与零空间](column-space-and-nullspace.md)
+- **其他前置** [高斯消元](gaussian-elimination.md)
 
 ## 后续概念
 
-- [线性无关、基与维数](线性无关、基与维数.md)
-- [特征值与特征向量](特征值与特征向量.md)
+- [线性无关、基与维数](independence-basis-and-dimension.md)
+- [特征值与特征向量](eigenvalues-and-eigenvectors.md)
 
 ## 简要总结
 
-先检查 $b\in C(A)$，再用 $n-r$ 判断解是否唯一。用同一方法检查 $(A-\lambda I)x=0$ 是否有非零解，就进入[特征值与特征向量](特征值与特征向量.md)。
+先检查 $b\in C(A)$，再用 $n-r$ 判断解是否唯一。用同一方法检查 $(A-\lambda I)x=0$ 是否有非零解，就进入[特征值与特征向量](eigenvalues-and-eigenvectors.md)。
 
 ## 课程资料
 

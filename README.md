@@ -1,110 +1,103 @@
-# MIT 18.06 线性代数知识图谱
+# MIT 18.06 Linear Algebra Knowledge Graph
 
-> **中文** · [English](README.en.md) · [在线交互式 DAG 图谱与阅读器 (GitHub Pages)](https://yuze-li2026.github.io/linear-algebra-map/)
+> **English** · [中文](README.zh-CN.md) · [Interactive Reader & DAG (GitHub Pages)](https://yuze-li2026.github.io/linear-algebra-map/)
 
-[![Interactive DAG](https://img.shields.io/badge/Interactive%20DAG-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
+[![Interactive Reader & DAG](https://img.shields.io/badge/Interactive%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
 [![CI](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
-[![Concepts: 30](https://img.shields.io/badge/MIT%2018.06-30%20Concepts%20%C2%B7%2066%20Edges-9a3412.svg)](#依赖深度)
 
-用 30 篇笔记学习 Gilbert Strang 的线性代数课程。每篇包含定义、公式、推导和可复算的例题，附上前置概念、后续概念和对应的课程视频。
+30 structured study notes (Chinese prose, English filenames & bilingual interactive UI) for Gilbert Strang's **MIT 18.06 Linear Algebra (Spring 2010)**, organized as a verified 66-edge prerequisite DAG and Obsidian vault.
 
-无需安装即可直接打开[在线交互式 DAG 知识图谱](https://yuze-li2026.github.io/linear-algebra-map/)（支持点击任意概念高亮完整前置/后续依赖链、5 条学习路径高亮、KaTeX 公式阅读与掌握进度追踪）；也可在 GitHub 直接浏览或以 Obsidian 打开根目录使用局部图谱。
+Open the zero-install split reader & live dependency graph at **https://yuze-li2026.github.io/linear-algebra-map/**, or open this repository root directly in Obsidian.
 
 ![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
 
-## 从这里开始
+## Study Tracks
 
-| 学习目标 | 阅读顺序 |
+| Goal | Sequence |
 | --- | --- |
-| 解方程、判断有解与唯一 | [线性方程组的几何](concepts/线性方程组的几何.md) → [高斯消元](concepts/高斯消元.md) → [向量空间与子空间](concepts/向量空间与子空间.md) → [列空间与零空间](concepts/列空间与零空间.md) → [解的结构与秩](concepts/解的结构与秩.md) → [线性无关、基与维数](concepts/线性无关、基与维数.md) → [四个基本子空间](concepts/四个基本子空间.md) |
-| 理解误差、拟合与求解 | [正交性](concepts/正交性.md) → [投影](concepts/投影.md) → [最小二乘](concepts/最小二乘.md) → [Gram-Schmidt正交化与QR分解](concepts/Gram-Schmidt正交化与QR分解.md) → [左逆、右逆与伪逆](concepts/左逆、右逆与伪逆.md) |
-| 理解特征值、矩阵幂与演化 | [行列式](concepts/行列式.md) → [特征值与特征向量](concepts/特征值与特征向量.md) → [对角化](concepts/对角化.md) → [差分方程与矩阵指数](concepts/差分方程与矩阵指数.md) → [Markov矩阵与稳态](concepts/Markov矩阵与稳态.md) |
-| 理解矩阵分解与低秩近似 | [LU分解](concepts/LU分解.md) → [矩阵空间与秩一矩阵](concepts/矩阵空间与秩一矩阵.md) → [Gram-Schmidt正交化与QR分解](concepts/Gram-Schmidt正交化与QR分解.md) → [对称矩阵与谱定理](concepts/对称矩阵与谱定理.md) → [奇异值分解](concepts/奇异值分解.md) → [左逆、右逆与伪逆](concepts/左逆、右逆与伪逆.md) |
-| 理解变换与坐标 | [线性无关、基与维数](concepts/线性无关、基与维数.md) → [线性变换](concepts/线性变换.md) → [基变换](concepts/基变换.md) → [相似矩阵与Jordan标准形](concepts/相似矩阵与Jordan标准形.md) |
+| Solve linear systems & subspaces | [Geometry of Linear Equations](concepts/geometry-of-linear-equations.md) → [Gaussian Elimination](concepts/gaussian-elimination.md) → [Vector Spaces & Subspaces](concepts/vector-spaces-and-subspaces.md) → [Column Space & Nullspace](concepts/column-space-and-nullspace.md) → [Complete Solution & Rank](concepts/complete-solution-and-rank.md) → [Independence, Basis & Dimension](concepts/independence-basis-and-dimension.md) → [Four Fundamental Subspaces](concepts/four-fundamental-subspaces.md) |
+| Orthogonality, projections & least squares | [Orthogonality](concepts/orthogonality.md) → [Projections](concepts/projections.md) → [Least Squares](concepts/least-squares.md) → [Gram-Schmidt & QR Decomposition](concepts/gram-schmidt-and-qr.md) → [Left/Right Inverses & Pseudoinverse](concepts/left-right-and-pseudoinverse.md) |
+| Eigenvalues, powers & dynamical systems | [Determinants](concepts/determinants.md) → [Eigenvalues & Eigenvectors](concepts/eigenvalues-and-eigenvectors.md) → [Diagonalization](concepts/diagonalization.md) → [Differential Equations & exp(At)](concepts/differential-equations-and-exp-at.md) → [Markov Matrices & Steady State](concepts/markov-matrices-and-steady-state.md) |
+| Matrix factorizations & low-rank approximation | [LU Decomposition](concepts/lu-decomposition.md) → [Matrix Spaces & Rank-1 Matrices](concepts/matrix-spaces-and-rank-one.md) → [Gram-Schmidt & QR Decomposition](concepts/gram-schmidt-and-qr.md) → [Symmetric Matrices & Spectral Theorem](concepts/symmetric-matrices-and-spectral-theorem.md) → [Singular Value Decomposition (SVD)](concepts/singular-value-decomposition.md) → [Left/Right Inverses & Pseudoinverse](concepts/left-right-and-pseudoinverse.md) |
+| Linear transformations & change of basis | [Independence, Basis & Dimension](concepts/independence-basis-and-dimension.md) → [Linear Transformations](concepts/linear-transformations.md) → [Change of Basis](concepts/change-of-basis.md) → [Similar Matrices & Jordan Form](concepts/similar-matrices-and-jordan-form.md) |
 
-默认矩阵与向量取实数，向量用列表示，向量范数为欧氏范数。涉及特征值、Jordan 形、复内积或傅里叶变换时，各篇注明所用的数域和符号约定。矩阵范数用下标区分，例如谱范数 $\lVert A\rVert_2$ 和 Frobenius 范数 $\lVert A\rVert_F$。
+Conventions: matrices and vectors are real by default; vectors are columns; vector norms are Euclidean unless noted. Matrix norms carry subscripts such as $\lVert A\rVert_2$ and $\lVert A\rVert_F$.
 
-## 课程视频索引
+## Lecture Video Index
 
-采用 MIT OCW Spring 2010 视频目录的编号，共 35 段视频。其中 13、24b、32、34 是复习视频，31 段内容视频对应本库的 30 篇笔记。教材章节可在指定阅读表中查找。 [MIT OCW 视频目录](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/) · [指定阅读](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/)
+Matches the 35 MIT OCW Spring 2010 lecture videos (lectures 13, 24b, 32, and 34 are review sessions; the remaining 31 map to all 30 concept notes). [MIT OCW Videos](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/) · [Readings](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/) · [Assignments](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/)
 
-| 讲次 | 视频主题 | 知识点 |
+| # | Lecture | Concepts |
 | --- | --- | --- |
-| 1 | [线性方程组的几何](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/) | [线性方程组的几何](concepts/线性方程组的几何.md) |
-| 2 | [矩阵消元](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/) | [高斯消元](concepts/高斯消元.md) |
-| 3 | [矩阵乘法与逆矩阵](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/) | [矩阵乘法与逆矩阵](concepts/矩阵乘法与逆矩阵.md) |
-| 4 | [LU 分解](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/) | [LU分解](concepts/LU分解.md) |
-| 5 | [转置、置换与实向量空间](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/) | [转置与置换矩阵](concepts/转置与置换矩阵.md)、[向量空间与子空间](concepts/向量空间与子空间.md) |
-| 6 | [列空间与零空间](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/) | [向量空间与子空间](concepts/向量空间与子空间.md)、[列空间与零空间](concepts/列空间与零空间.md) |
-| 7 | [齐次方程的主元变量与特殊解](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/) | [解的结构与秩](concepts/解的结构与秩.md) |
-| 8 | [非齐次方程与行最简形](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/) | [解的结构与秩](concepts/解的结构与秩.md) |
-| 9 | [线性无关、基与维数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/) | [线性无关、基与维数](concepts/线性无关、基与维数.md) |
-| 10 | [四个基本子空间](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/) | [四个基本子空间](concepts/四个基本子空间.md) |
-| 11 | [矩阵空间、秩一与小世界图](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/) | [矩阵空间与秩一矩阵](concepts/矩阵空间与秩一矩阵.md) |
-| 12 | [图、网络与关联矩阵](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/) | [图与网络](concepts/图与网络.md) |
-| 13 | [第一次测验复习](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-13-quiz-1-review/) | 复习课 |
-| 14 | [正交向量与正交子空间](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/) | [正交性](concepts/正交性.md) |
-| 15 | [向子空间投影](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/) | [投影](concepts/投影.md) |
-| 16 | [投影矩阵与最小二乘](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/) | [投影](concepts/投影.md)、[最小二乘](concepts/最小二乘.md) |
-| 17 | [正交矩阵与 Gram–Schmidt 正交化](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/) | [Gram-Schmidt正交化与QR分解](concepts/Gram-Schmidt正交化与QR分解.md) |
-| 18 | [行列式的性质](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/) | [行列式](concepts/行列式.md) |
-| 19 | [行列式公式与代数余子式](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/) | [行列式](concepts/行列式.md) |
-| 20 | [克拉默法则、逆矩阵与体积](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/) | [行列式](concepts/行列式.md) |
-| 21 | [特征值与特征向量](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/) | [特征值与特征向量](concepts/特征值与特征向量.md) |
-| 22 | [对角化与矩阵幂](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/) | [对角化](concepts/对角化.md) |
-| 23 | [微分方程与矩阵指数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/) | [差分方程与矩阵指数](concepts/差分方程与矩阵指数.md) |
-| 24 | [Markov 矩阵与傅里叶级数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/) | [Markov矩阵与稳态](concepts/Markov矩阵与稳态.md)、[傅里叶级数与正交基](concepts/傅里叶级数与正交基.md) |
-| 24b | [第二次测验复习](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24b-quiz-2-review/) | 复习课 |
-| 25 | [对称矩阵与正定性](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/) | [对称矩阵与谱定理](concepts/对称矩阵与谱定理.md)、[正定矩阵](concepts/正定矩阵.md) |
-| 26 | [复数矩阵与快速傅里叶变换](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/) | [复数矩阵与快速傅里叶变换](concepts/复数矩阵与快速傅里叶变换.md) |
-| 27 | [正定矩阵与极小值](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/) | [正定矩阵](concepts/正定矩阵.md) |
-| 28 | [相似矩阵与 Jordan 形](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/) | [相似矩阵与Jordan标准形](concepts/相似矩阵与Jordan标准形.md) |
-| 29 | [奇异值分解](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/) | [奇异值分解](concepts/奇异值分解.md) |
-| 30 | [线性变换及其矩阵](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/) | [线性变换](concepts/线性变换.md) |
-| 31 | [基变换与图像压缩](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/) | [基变换](concepts/基变换.md) |
-| 32 | [第三次测验复习](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/) | 复习课 |
-| 33 | [左逆、右逆与伪逆](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/) | [左逆、右逆与伪逆](concepts/左逆、右逆与伪逆.md) |
-| 34 | [期末复习](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/) | 复习课 |
+| 1 | [The Geometry of Linear Equations](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/) | [Geometry of Linear Equations](concepts/geometry-of-linear-equations.md) |
+| 2 | [Elimination with Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/) | [Gaussian Elimination](concepts/gaussian-elimination.md) |
+| 3 | [Multiplication and Inverse Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/) | [Matrix Multiplication & Inverses](concepts/matrix-multiplication-and-inverses.md) |
+| 4 | [Factorization into A = LU](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/) | [LU Decomposition](concepts/lu-decomposition.md) |
+| 5 | [Transposes, Permutations, Spaces R^n](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/) | [Transposes & Permutations](concepts/transposes-and-permutations.md), [Vector Spaces & Subspaces](concepts/vector-spaces-and-subspaces.md) |
+| 6 | [Column Space and Nullspace](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/) | [Vector Spaces & Subspaces](concepts/vector-spaces-and-subspaces.md), [Column Space & Nullspace](concepts/column-space-and-nullspace.md) |
+| 7 | [Solving Ax = 0: Pivot Variables, Special Solutions](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/) | [Complete Solution & Rank](concepts/complete-solution-and-rank.md) |
+| 8 | [Solving Ax = b: Row Reduced Form R](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/) | [Complete Solution & Rank](concepts/complete-solution-and-rank.md) |
+| 9 | [Independence, Basis, and Dimension](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/) | [Independence, Basis & Dimension](concepts/independence-basis-and-dimension.md) |
+| 10 | [The Four Fundamental Subspaces](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/) | [Four Fundamental Subspaces](concepts/four-fundamental-subspaces.md) |
+| 11 | [Matrix Spaces; Rank 1; Small World Graphs](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/) | [Matrix Spaces & Rank-1 Matrices](concepts/matrix-spaces-and-rank-one.md) |
+| 12 | [Graphs, Networks, Incidence Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/) | [Graphs & Networks](concepts/graphs-and-networks.md) |
+| 13 | [Quiz 1 Review](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-13-quiz-1-review/) | Review |
+| 14 | [Orthogonal Vectors and Subspaces](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/) | [Orthogonality](concepts/orthogonality.md) |
+| 15 | [Projections onto Subspaces](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/) | [Projections](concepts/projections.md) |
+| 16 | [Projection Matrices and Least Squares](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/) | [Projections](concepts/projections.md), [Least Squares](concepts/least-squares.md) |
+| 17 | [Orthogonal Matrices and Gram-Schmidt](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/) | [Gram-Schmidt & QR Decomposition](concepts/gram-schmidt-and-qr.md) |
+| 18 | [Properties of Determinants](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/) | [Determinants](concepts/determinants.md) |
+| 19 | [Determinant Formulas and Cofactors](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/) | [Determinants](concepts/determinants.md) |
+| 20 | [Cramer's Rule, Inverse Matrix, and Volume](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/) | [Determinants](concepts/determinants.md) |
+| 21 | [Eigenvalues and Eigenvectors](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/) | [Eigenvalues & Eigenvectors](concepts/eigenvalues-and-eigenvectors.md) |
+| 22 | [Diagonalization and Powers of A](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/) | [Diagonalization](concepts/diagonalization.md) |
+| 23 | [Differential Equations and exp(At)](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/) | [Differential Equations & exp(At)](concepts/differential-equations-and-exp-at.md) |
+| 24 | [Markov Matrices; Fourier Series](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/) | [Markov Matrices & Steady State](concepts/markov-matrices-and-steady-state.md), [Fourier Series & Orthogonal Bases](concepts/fourier-series-and-orthogonal-bases.md) |
+| 24b | [Quiz 2 Review](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24b-quiz-2-review/) | Review |
+| 25 | [Symmetric Matrices and Positive Definiteness](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/) | [Symmetric Matrices & Spectral Theorem](concepts/symmetric-matrices-and-spectral-theorem.md), [Positive Definite Matrices](concepts/positive-definite-matrices.md) |
+| 26 | [Complex Matrices; Fast Fourier Transform](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/) | [Complex Matrices & FFT](concepts/complex-matrices-and-fft.md) |
+| 27 | [Positive Definite Matrices and Minima](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/) | [Positive Definite Matrices](concepts/positive-definite-matrices.md) |
+| 28 | [Similar Matrices and Jordan Form](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/) | [Similar Matrices & Jordan Form](concepts/similar-matrices-and-jordan-form.md) |
+| 29 | [Singular Value Decomposition](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/) | [Singular Value Decomposition (SVD)](concepts/singular-value-decomposition.md) |
+| 30 | [Linear Transformations and Their Matrices](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/) | [Linear Transformations](concepts/linear-transformations.md) |
+| 31 | [Change of Basis; Image Compression](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/) | [Change of Basis](concepts/change-of-basis.md) |
+| 32 | [Quiz 3 Review](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/) | Review |
+| 33 | [Left and Right Inverses; Pseudoinverse](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/) | [Left/Right Inverses & Pseudoinverse](concepts/left-right-and-pseudoinverse.md) |
+| 34 | [Final Course Review](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/) | Review |
 
-完成对应笔记的例题后，可以继续做课程习题。 [18.06 作业与解答](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/) · [18.06SC 讲义、练习与解答](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/resource-index/)
+## Dependency Depth
 
-## 依赖深度
+Depth equals the longest prerequisite chain from the root concept. Every edge is mutually linked under `逻辑依赖` and `后续概念` inside each concept file.
 
-深度为从起点到该知识点的最长前置链的边数。每条前置关系在两篇笔记的「逻辑依赖」与「后续概念」中互相链接。Obsidian 图谱也会显示正文中的交叉引用。
-
-| 深度 | 知识点 |
+| Depth | Concepts |
 | --- | --- |
-| 0 | [线性方程组的几何](concepts/线性方程组的几何.md) |
-| 1 | [高斯消元](concepts/高斯消元.md)、[矩阵乘法与逆矩阵](concepts/矩阵乘法与逆矩阵.md) |
-| 2 | [LU分解](concepts/LU分解.md)、[向量空间与子空间](concepts/向量空间与子空间.md) |
-| 3 | [转置与置换矩阵](concepts/转置与置换矩阵.md)、[列空间与零空间](concepts/列空间与零空间.md) |
-| 4 | [解的结构与秩](concepts/解的结构与秩.md)、[行列式](concepts/行列式.md) |
-| 5 | [线性无关、基与维数](concepts/线性无关、基与维数.md) |
-| 6 | [四个基本子空间](concepts/四个基本子空间.md)、[正交性](concepts/正交性.md)、[特征值与特征向量](concepts/特征值与特征向量.md) |
-| 7 | [矩阵空间与秩一矩阵](concepts/矩阵空间与秩一矩阵.md)、[图与网络](concepts/图与网络.md)、[投影](concepts/投影.md)、[对角化](concepts/对角化.md)、[线性变换](concepts/线性变换.md) |
-| 8 | [最小二乘](concepts/最小二乘.md)、[Gram-Schmidt正交化与QR分解](concepts/Gram-Schmidt正交化与QR分解.md)、[差分方程与矩阵指数](concepts/差分方程与矩阵指数.md)、[对称矩阵与谱定理](concepts/对称矩阵与谱定理.md)、[相似矩阵与Jordan标准形](concepts/相似矩阵与Jordan标准形.md)、[基变换](concepts/基变换.md) |
-| 9 | [Markov矩阵与稳态](concepts/Markov矩阵与稳态.md)、[傅里叶级数与正交基](concepts/傅里叶级数与正交基.md)、[正定矩阵](concepts/正定矩阵.md)、[奇异值分解](concepts/奇异值分解.md) |
-| 10 | [复数矩阵与快速傅里叶变换](concepts/复数矩阵与快速傅里叶变换.md)、[左逆、右逆与伪逆](concepts/左逆、右逆与伪逆.md) |
+| 0 | [Geometry of Linear Equations](concepts/geometry-of-linear-equations.md) |
+| 1 | [Gaussian Elimination](concepts/gaussian-elimination.md), [Matrix Multiplication & Inverses](concepts/matrix-multiplication-and-inverses.md) |
+| 2 | [LU Decomposition](concepts/lu-decomposition.md), [Vector Spaces & Subspaces](concepts/vector-spaces-and-subspaces.md) |
+| 3 | [Transposes & Permutations](concepts/transposes-and-permutations.md), [Column Space & Nullspace](concepts/column-space-and-nullspace.md) |
+| 4 | [Complete Solution & Rank](concepts/complete-solution-and-rank.md), [Determinants](concepts/determinants.md) |
+| 5 | [Independence, Basis & Dimension](concepts/independence-basis-and-dimension.md) |
+| 6 | [Four Fundamental Subspaces](concepts/four-fundamental-subspaces.md), [Orthogonality](concepts/orthogonality.md), [Eigenvalues & Eigenvectors](concepts/eigenvalues-and-eigenvectors.md) |
+| 7 | [Matrix Spaces & Rank-1 Matrices](concepts/matrix-spaces-and-rank-one.md), [Graphs & Networks](concepts/graphs-and-networks.md), [Projections](concepts/projections.md), [Diagonalization](concepts/diagonalization.md), [Linear Transformations](concepts/linear-transformations.md) |
+| 8 | [Least Squares](concepts/least-squares.md), [Gram-Schmidt & QR Decomposition](concepts/gram-schmidt-and-qr.md), [Differential Equations & exp(At)](concepts/differential-equations-and-exp-at.md), [Symmetric Matrices & Spectral Theorem](concepts/symmetric-matrices-and-spectral-theorem.md), [Similar Matrices & Jordan Form](concepts/similar-matrices-and-jordan-form.md), [Change of Basis](concepts/change-of-basis.md) |
+| 9 | [Markov Matrices & Steady State](concepts/markov-matrices-and-steady-state.md), [Fourier Series & Orthogonal Bases](concepts/fourier-series-and-orthogonal-bases.md), [Positive Definite Matrices](concepts/positive-definite-matrices.md), [Singular Value Decomposition (SVD)](concepts/singular-value-decomposition.md) |
+| 10 | [Complex Matrices & FFT](concepts/complex-matrices-and-fft.md), [Left/Right Inverses & Pseudoinverse](concepts/left-right-and-pseudoinverse.md) |
 
-## 维护
+## Verification
 
-在 `concepts/` 中编辑笔记。增删依赖时，同步更新两端笔记的链接和本页的依赖深度。提交前在仓库根目录运行检查，验证概念页结构、相对链接、依赖图和课程索引。
+Verify all 30 notes, reciprocal DAG edges, acyclicity, LaTeX conventions, and MIT OCW lecture links:
 
-行内公式前留一个空格。矩阵和对齐环境放在独立公式块里，并用 `\cr` 换行，以便 GitHub 和 Obsidian 使用同一份公式源码。
-
-```sh
+```bash
 node scripts/check-notes.mjs
 ```
 
-## 关联开源 CS & AI 自学体系
+## Related Repositories
 
-以下开源项目共同构成从**数学基础 → 算法与数据结构 → 统计学习 → 现代机器学习与大模型核心**的完整自学路径：
-
-| 学习阶段 | 开源仓库 | 核心内容与形态 |
+| Stage | Repository | Focus |
 | --- | --- | --- |
-| 数学基础 | [discrete-mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) | MIT 6.042J 离散数学 25 讲中文讲义、速查表、习题与 Python 校验脚本 |
-| 数学基础 | [linear-algebra-map](https://github.com/Yuze-Li2026/linear-algebra-map) | MIT 18.06（Gilbert Strang）线性代数 30 篇 Obsidian 知识图谱与前置依赖有向图 |
-| 算法与数据结构 | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | DivCon 交互式算法学习图谱（12 分支、135 知识点、间隔复习、Web / Android / Windows） |
-| 统计学习 | [stat-learning-numpy](https://github.com/Yuze-Li2026/stat-learning-numpy) | 李航《统计学习方法》（第 2 版）19 章纯 NumPy 从零复现、推导笔记与测试套件 |
-| 现代 ML 与 LLM | [machine-learning-dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | 15 个递进式纯 NumPy 实操单元（线性回归至 Micro-GPT）与 Pyodide 在线计算可视化 |
+| Discrete Math | [discrete-mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) | MIT 6.042J (Fall 2010) — 25 lectures, 77 exercises, cheatsheet & Python verifiers |
+| Linear Algebra | [linear-algebra-map](https://github.com/Yuze-Li2026/linear-algebra-map) | MIT 18.06 — 30 concepts, 66-edge prerequisite DAG & Obsidian vault |
+| Algorithms & DS | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | DivCon — 12 branches, 135 DSA topics & spaced repetition |
+| Statistical ML | [stat-learning-numpy](https://github.com/Yuze-Li2026/stat-learning-numpy) | Li Hang (2nd Ed.) — 19 pure-NumPy implementations, 59 plots & tests |
+| ML & LLM | [machine-learning-dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | 15 pure-NumPy units from linear regression to Micro-GPT (Pyodide) |

@@ -26,7 +26,7 @@ $$
 
 **行图像。** 对 $A\in\mathbb R^{m\times n}$，未知量 $x$ 位于 $\mathbb R^n$。第 $i$ 行给出一个约束：非零系数行确定一个超平面，零系数行给出恒等式 $0=0$ 或矛盾 $0=b_i$。所有约束的公共部分就是解集。
 
-**列图像。** 记 $A$ 的第 $j$ 列为 $a_j\in\mathbb R^m$。求 $Ax=b$ 就是在 $\mathbb R^m$ 中找系数 $x_j$ 使 $\sum_j x_j a_j=b$，所以有解等价于 $b\in\operatorname{span}(a_1,\ldots,a_n)$。这个张成集合就是[列空间与零空间](列空间与零空间.md)中的列空间。
+**列图像。** 记 $A$ 的第 $j$ 列为 $a_j\in\mathbb R^m$。求 $Ax=b$ 就是在 $\mathbb R^m$ 中找系数 $x_j$ 使 $\sum_j x_j a_j=b$，所以有解等价于 $b\in\operatorname{span}(a_1,\ldots,a_n)$。这个张成集合就是[列空间与零空间](column-space-and-nullspace.md)中的列空间。
 
 ## 例题与检验
 
@@ -40,13 +40,13 @@ $$
 
 ## 后续概念
 
-- [高斯消元](高斯消元.md)
-- [矩阵乘法与逆矩阵](矩阵乘法与逆矩阵.md)
-- [向量空间与子空间](向量空间与子空间.md)
+- [高斯消元](gaussian-elimination.md)
+- [矩阵乘法与逆矩阵](matrix-multiplication-and-inverses.md)
+- [向量空间与子空间](vector-spaces-and-subspaces.md)
 
 ## 简要总结
 
-行图像看约束如何相交，列图像看右端能否用列组合出来。[高斯消元](高斯消元.md)把这两种等价描述变成求解步骤。
+行图像看约束如何相交，列图像看右端能否用列组合出来。[高斯消元](gaussian-elimination.md)把这两种等价描述变成求解步骤。
 
 ## 课程资料
 

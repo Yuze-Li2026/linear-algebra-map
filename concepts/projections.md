@@ -45,7 +45,7 @@ $$
 
 $A$ 列无关时 $A^TA$ 可逆（ $A^TA x=0 \Rightarrow x^T A^T A x = \lVert Ax\rVert^2 = 0 \Rightarrow Ax=0 \Rightarrow x=0$），故 $\hat{x}=(A^TA)^{-1}A^Tb$，投影矩阵 $P=A(A^TA)^{-1}A^T$。
 
-**最近点与任意基。** 对任意 $w\in V$，勾股定理给出 $\lVert b-w\rVert^2=\lVert b-p\rVert^2+\lVert p-w\rVert^2$，所以最近点 $p$ 唯一。若 $Q$ 的列是 $V$ 的标准正交基，则 $P=QQ^T$。对于任意生成矩阵 $A$，包括秩亏矩阵，可用其列空间的一组基，或用[左逆、右逆与伪逆](左逆、右逆与伪逆.md)给出的 $P=AA^+$。对零子空间取 $P=0$。
+**最近点与任意基。** 对任意 $w\in V$，勾股定理给出 $\lVert b-w\rVert^2=\lVert b-p\rVert^2+\lVert p-w\rVert^2$，所以最近点 $p$ 唯一。若 $Q$ 的列是 $V$ 的标准正交基，则 $P=QQ^T$。对于任意生成矩阵 $A$，包括秩亏矩阵，可用其列空间的一组基，或用[左逆、右逆与伪逆](left-right-and-pseudoinverse.md)给出的 $P=AA^+$。对零子空间取 $P=0$。
 
 **正交投影的刻画。** 投影固定子空间内的向量，所以 $P^2=P$。由 $P=QQ^T$ 可见 $P^T=P$。反过来，若 $P$ 同时满足这两个条件，则 $Pb\in C(P)$，且对任意 $Py\in C(P)$ 有 $(Py)^T(b-Pb)=y^T(P-P^2)b=0$，因此 $Pb$ 就是到 $C(P)$ 的正交投影。
 
@@ -59,18 +59,18 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [正交性](正交性.md)
-- **其他前置** [线性无关、基与维数](线性无关、基与维数.md)
+- **主要前置** [正交性](orthogonality.md)
+- **其他前置** [线性无关、基与维数](independence-basis-and-dimension.md)
 
 ## 后续概念
 
-- [最小二乘](最小二乘.md)
-- [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)
-- [对称矩阵与谱定理](对称矩阵与谱定理.md)
+- [最小二乘](least-squares.md)
+- [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)
+- [对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)
 
 ## 简要总结
 
-投影回答“空间外一点离空间内哪点最近”，答案由垂直条件唯一确定。它是[最小二乘](最小二乘.md)（拟合数据）与 [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)（逐段投影）的公共引擎，投影矩阵本身则是[特征值与特征向量](特征值与特征向量.md)中最有几何感的例子。
+投影回答“空间外一点离空间内哪点最近”，答案由垂直条件唯一确定。它是[最小二乘](least-squares.md)（拟合数据）与 [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)（逐段投影）的公共引擎，投影矩阵本身则是[特征值与特征向量](eigenvalues-and-eigenvectors.md)中最有几何感的例子。
 
 ## 课程资料
 

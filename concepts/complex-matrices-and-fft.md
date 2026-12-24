@@ -38,7 +38,7 @@ $$
 
 **为什么用共轭转置？** 复向量 $x$ 的长度必须定义为 $\lVert x\rVert^2=x^Hx=\sum|x_i|^2$，例如 $x=(1,i)^T$ 满足 $x^Tx=0$，但 $x^Hx=2$。这里取 $\langle x,y\rangle=x^Hy$，对第二个变量线性，对第一个变量共轭线性。投影和最小二乘中的内积运算应使用共轭转置。例如对列标准正交的 $Q$，投影矩阵为 $QQ^H$。
 
-**Hermitian 与酉矩阵。** 与[对称矩阵与谱定理](对称矩阵与谱定理.md)的证明几乎逐字相同： $Ax=\lambda x \Rightarrow x^HAx=\lambda x^Hx=\bar{\lambda}x^Hx \Rightarrow \lambda\in\mathbb{R}$。酉矩阵是满足 $U^{-1}=U^H$ 的方阵。 $U^HU=I$ 保持长度（ $\lVert Ux\rVert^2=x^HU^HUx=\lVert x\rVert^2$），其特征值满足 $|\lambda|=1$（ $Ux=\lambda x \Rightarrow x^HU^HUx=|\lambda|^2x^Hx=x^Hx$）。Hermitian 矩阵同样有谱定理 $A=U\Lambda U^H$（ $U$ 酉），实对称情形是其特例。
+**Hermitian 与酉矩阵。** 与[对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)的证明几乎逐字相同： $Ax=\lambda x \Rightarrow x^HAx=\lambda x^Hx=\bar{\lambda}x^Hx \Rightarrow \lambda\in\mathbb{R}$。酉矩阵是满足 $U^{-1}=U^H$ 的方阵。 $U^HU=I$ 保持长度（ $\lVert Ux\rVert^2=x^HU^HUx=\lVert x\rVert^2$），其特征值满足 $|\lambda|=1$（ $Ux=\lambda x \Rightarrow x^HU^HUx=|\lambda|^2x^Hx=x^Hx$）。Hermitian 矩阵同样有谱定理 $A=U\Lambda U^H$（ $U$ 酉），实对称情形是其特例。
 
 **傅里叶矩阵。** 用 $\omega_n=e^{2\pi i/n}$ 定义 $F_n=(\omega_n^{jk})$。本节取正指数约定，逆变换为 $F_n^H/n$。若前向变换取负指数，则两者的符号互换。单位根求和 $\sum_{j=0}^{n-1}\omega_n^{j(k-\ell)}$ 在 $k=\ell$ 时为 $n$，否则为零，因此 $F_n^HF_n=nI$，归一化后的 $F_n/\sqrt n$ 是酉矩阵。
 
@@ -59,8 +59,8 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [傅里叶级数与正交基](傅里叶级数与正交基.md)
-- **其他前置** [特征值与特征向量](特征值与特征向量.md)、[矩阵乘法与逆矩阵](矩阵乘法与逆矩阵.md)
+- **主要前置** [傅里叶级数与正交基](fourier-series-and-orthogonal-bases.md)
+- **其他前置** [特征值与特征向量](eigenvalues-and-eigenvectors.md)、[矩阵乘法与逆矩阵](matrix-multiplication-and-inverses.md)
 
 ## 后续概念
 

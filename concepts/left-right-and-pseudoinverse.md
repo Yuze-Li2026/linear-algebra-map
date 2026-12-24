@@ -56,8 +56,8 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [四个基本子空间](四个基本子空间.md)
-- **其他前置** [最小二乘](最小二乘.md)、[奇异值分解](奇异值分解.md)
+- **主要前置** [四个基本子空间](four-fundamental-subspaces.md)
+- **其他前置** [最小二乘](least-squares.md)、[奇异值分解](singular-value-decomposition.md)
 
 ## 后续概念
 

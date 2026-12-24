@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "concepts/特征值与特征向量.md",
+                "file": "concepts/eigenvalues-and-eigenvectors.md",
                 "mode": "source",
                 "source": false
               },
@@ -188,18 +188,18 @@
   "active": "456222b3135c257d",
   "lastOpenFiles": [
     "README.md",
-    "concepts/奇异值分解.md",
-    "concepts/图与网络.md",
-    "concepts/解的结构与秩.md",
-    "concepts/特征值与特征向量.md",
-    "concepts/高斯消元.md",
-    "concepts/傅里叶级数与正交基.md",
-    "concepts/复数矩阵与快速傅里叶变换.md",
-    "concepts/基变换.md",
-    "concepts/差分方程与矩阵指数.md",
-    "concepts/对称矩阵与谱定理.md",
-    "concepts/对角化.md",
-    "concepts/Markov矩阵与稳态.md",
-    "concepts/正定矩阵.md"
+    "concepts/singular-value-decomposition.md",
+    "concepts/graphs-and-networks.md",
+    "concepts/complete-solution-and-rank.md",
+    "concepts/eigenvalues-and-eigenvectors.md",
+    "concepts/gaussian-elimination.md",
+    "concepts/fourier-series-and-orthogonal-bases.md",
+    "concepts/complex-matrices-and-fft.md",
+    "concepts/change-of-basis.md",
+    "concepts/differential-equations-and-exp-at.md",
+    "concepts/symmetric-matrices-and-spectral-theorem.md",
+    "concepts/diagonalization.md",
+    "concepts/markov-matrices-and-steady-state.md",
+    "concepts/positive-definite-matrices.md"
   ]
 }

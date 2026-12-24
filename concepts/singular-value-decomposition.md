@@ -26,7 +26,7 @@ $$
 
 ## 推导与说明
 
-**从 $A^TA$ 出发。** $A^TA$ 是 $n\times n$ 对称半正定矩阵，由[对称矩阵与谱定理](对称矩阵与谱定理.md)存在正交的 $V$ 使 $A^TA=V\Lambda V^T$，特征值 $\lambda_i\ge0$。令 $p=\min(m,n)$、 $r=\operatorname{rank}(A)$，并按非增顺序取前 $p$ 个特征值的平方根作为 $\sigma_1,\ldots,\sigma_p$。前 $r$ 个为正，余下为零，因为 $N(A^TA)=N(A)$。取 $u_i = \frac{1}{\sigma_i}Av_i$（ $i\le r$）：这些 $u_i$ 两两正交且单位长（ $u_i^Tu_j = \frac{1}{\sigma_i\sigma_j}v_i^TA^TAv_j = \frac{\lambda_j}{\sigma_i\sigma_j}v_i^Tv_j = \delta_{ij}$），再补足 $U$ 的其余列（ $N(A^T)$ 的基，用 [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md) 或直接取正交补基）。
+**从 $A^TA$ 出发。** $A^TA$ 是 $n\times n$ 对称半正定矩阵，由[对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)存在正交的 $V$ 使 $A^TA=V\Lambda V^T$，特征值 $\lambda_i\ge0$。令 $p=\min(m,n)$、 $r=\operatorname{rank}(A)$，并按非增顺序取前 $p$ 个特征值的平方根作为 $\sigma_1,\ldots,\sigma_p$。前 $r$ 个为正，余下为零，因为 $N(A^TA)=N(A)$。取 $u_i = \frac{1}{\sigma_i}Av_i$（ $i\le r$）：这些 $u_i$ 两两正交且单位长（ $u_i^Tu_j = \frac{1}{\sigma_i\sigma_j}v_i^TA^TAv_j = \frac{\lambda_j}{\sigma_i\sigma_j}v_i^Tv_j = \delta_{ij}$），再补足 $U$ 的其余列（ $N(A^T)$ 的基，用 [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md) 或直接取正交补基）。
 
 **四个基本子空间。** $v_1,\ldots,v_r$ 张成行空间，余下 $v_i$ 张成零空间。 $u_1,\ldots,u_r$ 张成列空间，余下 $u_i$ 张成左零空间。四组向量各自在相应的空间中构成标准正交基。只保存非零奇异值对应的列，可写成紧 SVD $U_r\Sigma_rV_r^T$，也就是上面的秩一分解。
 
@@ -47,16 +47,16 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [对称矩阵与谱定理](对称矩阵与谱定理.md)
-- **其他前置** [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)、[四个基本子空间](四个基本子空间.md)、[矩阵空间与秩一矩阵](矩阵空间与秩一矩阵.md)
+- **主要前置** [对称矩阵与谱定理](symmetric-matrices-and-spectral-theorem.md)
+- **其他前置** [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)、[四个基本子空间](four-fundamental-subspaces.md)、[矩阵空间与秩一矩阵](matrix-spaces-and-rank-one.md)
 
 ## 后续概念
 
-- [左逆、右逆与伪逆](左逆、右逆与伪逆.md)
+- [左逆、右逆与伪逆](left-right-and-pseudoinverse.md)
 
 ## 简要总结
 
-SVD 将输入空间的正交方向与输出空间的正交方向配对。保留最大的奇异值可做低秩近似，将非零奇异值逐个取倒数可构造[伪逆](左逆、右逆与伪逆.md)。
+SVD 将输入空间的正交方向与输出空间的正交方向配对。保留最大的奇异值可做低秩近似，将非零奇异值逐个取倒数可构造[伪逆](left-right-and-pseudoinverse.md)。
 
 ## 课程资料
 

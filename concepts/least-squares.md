@@ -24,7 +24,7 @@ $$
 
 ## 推导与说明
 
-**为什么是投影。** 设 $A$ 是任意实 $m\times n$ 矩阵。对任意 $x$， $Ax\in C(A)$；由[投影](投影.md)，列空间中离 $b$ 最近的点是投影 $p=A\hat{x}$，误差 $e\perp C(A)$，即 $A^T(b-A\hat{x})=0$，展开即得正规方程。反之，任何满足正规方程的 $\hat x$ 都有正交残差，所以 $A\hat x$ 必等于 $p$。投影点总存在且唯一，所有最小二乘解组成 $\hat x+N(A)$；系数向量唯一当且仅当 $A$ 列满秩。若原系统有解，则残差最小值为零。
+**为什么是投影。** 设 $A$ 是任意实 $m\times n$ 矩阵。对任意 $x$， $Ax\in C(A)$；由[投影](projections.md)，列空间中离 $b$ 最近的点是投影 $p=A\hat{x}$，误差 $e\perp C(A)$，即 $A^T(b-A\hat{x})=0$，展开即得正规方程。反之，任何满足正规方程的 $\hat x$ 都有正交残差，所以 $A\hat x$ 必等于 $p$。投影点总存在且唯一，所有最小二乘解组成 $\hat x+N(A)$；系数向量唯一当且仅当 $A$ 列满秩。若原系统有解，则残差最小值为零。
 
 **拟合直线。** 数据点 $(t_i,b_i)$ 拟合成直线 $b=C+Dt$，代入得方程组
 
@@ -42,9 +42,9 @@ $$
 = \begin{pmatrix} \sum b_i \cr \sum t_i b_i \end{pmatrix}
 $$
 
-**误差的几何。** $b = p + e$， $p\in C(A)$、 $e\in N(A^T)$ 是[四个基本子空间](四个基本子空间.md)中的正交分解，故 $\lVert b\rVert^2=\lVert p\rVert^2+\lVert e\rVert^2$。拟合质量可用 $\lVert e\rVert$ 衡量；误差向量的每个分量是各数据点的“残差”。
+**误差的几何。** $b = p + e$， $p\in C(A)$、 $e\in N(A^T)$ 是[四个基本子空间](four-fundamental-subspaces.md)中的正交分解，故 $\lVert b\rVert^2=\lVert p\rVert^2+\lVert e\rVert^2$。拟合质量可用 $\lVert e\rVert$ 衡量；误差向量的每个分量是各数据点的“残差”。
 
-**数值计算。** 满列秩时有 $\kappa_2(A^TA)=\kappa_2(A)^2$。可用 Householder [QR 分解](Gram-Schmidt正交化与QR分解.md)求解三角系统 $R\hat x=Q^Tb$，避免显式形成 $A^TA$。秩亏时可用 SVD 和[左逆、右逆与伪逆](左逆、右逆与伪逆.md)取最小范数解。
+**数值计算。** 满列秩时有 $\kappa_2(A^TA)=\kappa_2(A)^2$。可用 Householder [QR 分解](gram-schmidt-and-qr.md)求解三角系统 $R\hat x=Q^Tb$，避免显式形成 $A^TA$。秩亏时可用 SVD 和[左逆、右逆与伪逆](left-right-and-pseudoinverse.md)取最小范数解。
 
 ## 例题与检验
 
@@ -52,11 +52,11 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [投影](投影.md)
+- **主要前置** [投影](projections.md)
 
 ## 后续概念
 
-- [左逆、右逆与伪逆](左逆、右逆与伪逆.md)
+- [左逆、右逆与伪逆](left-right-and-pseudoinverse.md)
 
 ## 简要总结
 

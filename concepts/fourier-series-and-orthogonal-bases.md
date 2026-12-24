@@ -47,16 +47,16 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [正交性](正交性.md)
-- **其他前置** [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md)
+- **主要前置** [正交性](orthogonality.md)
+- **其他前置** [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md)
 
 ## 后续概念
 
-- [复数矩阵与快速傅里叶变换](复数矩阵与快速傅里叶变换.md)
+- [复数矩阵与快速傅里叶变换](complex-matrices-and-fft.md)
 
 ## 简要总结
 
-傅里叶级数是线性代数思想“溢出”到函数空间的范例：正交基 + 投影 = 系数公式。它把[正交性](正交性.md)、[投影](投影.md)与 [Gram-Schmidt正交化与QR分解](Gram-Schmidt正交化与QR分解.md) 串成一条线，并直接引出[复数矩阵与快速傅里叶变换](复数矩阵与快速傅里叶变换.md)中的傅里叶矩阵与 FFT。
+傅里叶级数是线性代数思想“溢出”到函数空间的范例：正交基 + 投影 = 系数公式。它把[正交性](orthogonality.md)、[投影](projections.md)与 [Gram-Schmidt正交化与QR分解](gram-schmidt-and-qr.md) 串成一条线，并直接引出[复数矩阵与快速傅里叶变换](complex-matrices-and-fft.md)中的傅里叶矩阵与 FFT。
 
 ## 课程资料
 

@@ -37,7 +37,7 @@ $$
 
 这就是“线性无关”的算法化判定：消元后看有没有自由列即可。
 
-**关键维数。** [解的结构与秩](解的结构与秩.md)给出 $C(A)$ 的维数 $r$ 与 $N(A)$ 的维数 $n-r$。前者的基取自原矩阵的主元列，后者的基由齐次特殊解组成。在 $\mathbb{R}^n$ 中，任何 $n$ 个线性无关的向量都构成一组基。
+**关键维数。** [解的结构与秩](complete-solution-and-rank.md)给出 $C(A)$ 的维数 $r$ 与 $N(A)$ 的维数 $n-r$。前者的基取自原矩阵的主元列，后者的基由齐次特殊解组成。在 $\mathbb{R}^n$ 中，任何 $n$ 个线性无关的向量都构成一组基。
 
 ## 例题与检验
 
@@ -45,18 +45,18 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [向量空间与子空间](向量空间与子空间.md)
-- **其他前置** [列空间与零空间](列空间与零空间.md)、[解的结构与秩](解的结构与秩.md)
+- **主要前置** [向量空间与子空间](vector-spaces-and-subspaces.md)
+- **其他前置** [列空间与零空间](column-space-and-nullspace.md)、[解的结构与秩](complete-solution-and-rank.md)
 
 ## 后续概念
 
-- [四个基本子空间](四个基本子空间.md)
-- [矩阵空间与秩一矩阵](矩阵空间与秩一矩阵.md)
-- [正交性](正交性.md)
-- [投影](投影.md)
-- [对角化](对角化.md)
-- [特征值与特征向量](特征值与特征向量.md)
-- [线性变换](线性变换.md)
+- [四个基本子空间](four-fundamental-subspaces.md)
+- [矩阵空间与秩一矩阵](matrix-spaces-and-rank-one.md)
+- [正交性](orthogonality.md)
+- [投影](projections.md)
+- [对角化](diagonalization.md)
+- [特征值与特征向量](eigenvalues-and-eigenvectors.md)
+- [线性变换](linear-transformations.md)
 
 ## 简要总结
 

@@ -35,7 +35,7 @@ $$
 
 **奇异与可逆。** 奇异方阵的行阶梯形有至少一行全零，所以 $\det A=0$。可逆方阵消元后有 $n$ 个非零主元，故 $\det A\ne0$。
 
-**乘积与逆。** $\det AB=\det A\det B$ 的证明思路：固定 $B$，函数 $A\mapsto\det(AB)$ 对 $A$ 的各行分别线性，并在交换两行时变号，因为 $AB$ 的第 $i$ 行只由 $A$ 的第 $i$ 行乘 $B$ 得到。任何具有这两条性质的函数 $f$ 都满足 $f(A)=f(I)\det A$（按各行在标准基上的展开可得）。这里 $f(I)=\det B$，所以即使 $B$ 奇异，仍有 $\det(AB)=\det A\det B$。由此 $\det A^{-1}=1/\det A$，且相似变换不改变行列式： $\det(M^{-1}AM)=\det A$（见[相似矩阵与Jordan标准形](相似矩阵与Jordan标准形.md)）。转置也不改变： $\det A^T=\det A$（大公式中排列与逆排列配对），所以“行”与“列”的性质完全对称。
+**乘积与逆。** $\det AB=\det A\det B$ 的证明思路：固定 $B$，函数 $A\mapsto\det(AB)$ 对 $A$ 的各行分别线性，并在交换两行时变号，因为 $AB$ 的第 $i$ 行只由 $A$ 的第 $i$ 行乘 $B$ 得到。任何具有这两条性质的函数 $f$ 都满足 $f(A)=f(I)\det A$（按各行在标准基上的展开可得）。这里 $f(I)=\det B$，所以即使 $B$ 奇异，仍有 $\det(AB)=\det A\det B$。由此 $\det A^{-1}=1/\det A$，且相似变换不改变行列式： $\det(M^{-1}AM)=\det A$（见[相似矩阵与Jordan标准形](similar-matrices-and-jordan-form.md)）。转置也不改变： $\det A^T=\det A$（大公式中排列与逆排列配对），所以“行”与“列”的性质完全对称。
 
 **克拉默法则、伴随矩阵与体积。** 设 $\det A\ne0$，用 $b$ 替换 $A$ 的第 $j$ 列得到 $B_j$。把 $b=\sum_i x_i a_i$ 代入 $\det B_j$ 并按该列的线性性展开，只有第 $j$ 项没有重复列，因此 $x_j=\det B_j/\det A$。余子式展开还给出 $A^{-1}=\operatorname{adj}(A)/\det A$，其中 $\operatorname{adj}(A)=(C_{ij})^T$。实矩阵的 $|\det A|$ 是列张成的平行多面体的体积，符号表示是否反转定向。
 
@@ -51,16 +51,16 @@ $$
 
 ## 逻辑依赖
 
-- **主要前置** [高斯消元](高斯消元.md)
-- **其他前置** [矩阵乘法与逆矩阵](矩阵乘法与逆矩阵.md)、[LU分解](LU分解.md)、[转置与置换矩阵](转置与置换矩阵.md)
+- **主要前置** [高斯消元](gaussian-elimination.md)
+- **其他前置** [矩阵乘法与逆矩阵](matrix-multiplication-and-inverses.md)、[LU分解](lu-decomposition.md)、[转置与置换矩阵](transposes-and-permutations.md)
 
 ## 后续概念
 
-- [特征值与特征向量](特征值与特征向量.md)
+- [特征值与特征向量](eigenvalues-and-eigenvectors.md)
 
 ## 简要总结
 
-行列式从“体积”出发，经三条公理长出完整理论，成为可逆性的代数判据。在[特征值与特征向量](特征值与特征向量.md)中它以 $\det(A-\lambda I)=0$ 的身份登场，把特征值问题化为多项式求根，是课程前后呼应的枢纽。
+行列式从“体积”出发，经三条公理长出完整理论，成为可逆性的代数判据。在[特征值与特征向量](eigenvalues-and-eigenvectors.md)中它以 $\det(A-\lambda I)=0$ 的身份登场，把特征值问题化为多项式求根，是课程前后呼应的枢纽。
 
 ## 课程资料
 
