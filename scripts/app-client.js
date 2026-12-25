@@ -1,5 +1,5 @@
 const STORAGE_LANG = 'la1806_lang_v3';
-const STORAGE_THEME = 'la1806_theme_v3';
+const STORAGE_THEME = 'la1806_theme_v4';
 const STORAGE_DONE = 'la1806_done_v3';
 
 function safeGet(key, fallback) {
@@ -91,7 +91,7 @@ let mode = 'split';
 let activeTrack = 'all';
 let dagHidden = false;
 let lang = safeGet(STORAGE_LANG, 'en');
-let theme = safeGet(STORAGE_THEME, 'dark');
+let theme = safeGet(STORAGE_THEME, 'light');
 let mastered;
 try { mastered = new Set(JSON.parse(safeGet(STORAGE_DONE, '[]'))); } catch { mastered = new Set(); }
 
