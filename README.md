@@ -101,6 +101,6 @@ node scripts/check-notes.mjs
 | --- | --- | --- |
 | Discrete Math | [discrete-mathematics](https://github.com/Yuze-Li2026/discrete-mathematics) | MIT 6.042J (Fall 2010) — 25 lectures, 77 exercises, cheatsheet & Python verifiers |
 | Linear Algebra | [linear-algebra-map](https://github.com/Yuze-Li2026/linear-algebra-map) | MIT 18.06 — 30 concepts, 66-edge prerequisite DAG & Obsidian vault |
-| Algorithms & DS | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | DivCon — 12 branches, 135 DSA topics & spaced repetition |
+| Algorithms & DS | [algorithm-atlas](https://github.com/Yuze-Li2026/algorithm-atlas) | Interactive algorithm atlas — 12 branches, 135 DSA topics & spaced repetition |
 | Statistical ML | [stat-learning-numpy](https://github.com/Yuze-Li2026/stat-learning-numpy) | Li Hang (2nd Ed.) — 19 pure-NumPy implementations, 59 plots & tests |
 | ML & LLM | [machine-learning-dojo](https://github.com/Yuze-Li2026/machine-learning-dojo) | 15 pure-NumPy units from linear regression to Micro-GPT (Pyodide) |
