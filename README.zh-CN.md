@@ -11,7 +11,10 @@
 
 无需安装即可直接打开[在线交互式 DAG 知识图谱](https://yuze-li2026.github.io/linear-algebra-map/)（支持点击任意概念高亮完整前置/后续依赖链、5 条学习路径高亮、KaTeX 公式阅读与掌握进度追踪）；也可在 GitHub 直接浏览或以 Obsidian 打开根目录使用局部图谱。
 
-![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-1806-dag-dark.svg" />
+  <img src="assets/mit-1806-dag.svg" alt="MIT 18.06 30-Concept Prerequisite DAG" width="100%" />
+</picture>
 
 ## 从这里开始
 

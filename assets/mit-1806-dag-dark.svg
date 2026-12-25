@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500">
+<rect x="1" y="1" width="1158" height="498" rx="10" fill="#111317" stroke="#252b36" stroke-width="1.5"/>
+<rect x="1" y="1" width="1158" height="56" rx="10" fill="#161920"/>
+<rect x="1" y="45" width="1158" height="12" fill="#161920"/>
+<line x1="1" y1="57" x2="1159" y2="57" stroke="#252b36" stroke-width="1.2"/>
+<rect x="24" y="15" width="26" height="26" rx="5" fill="#1b365d"/>
+<text x="37" y="33.5" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-style="italic" font-weight="700" font-size="15.5" fill="#e6e4de">A</text>
+<text x="60" y="29" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-weight="700" font-size="15.5" fill="#e6e4de">MIT 18.06 Linear Algebra · Computed Prerequisite Knowledge Graph</text>
+<text x="60" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#6b7280">Gilbert Strang 线性代数 30 篇 Obsidian 笔记真实拓扑依赖图（Depth 0 → Depth 10）</text>
+<rect x="1017.5" y="18" width="118.5" height="22" rx="4" fill="#1b202a" stroke="#252b36" stroke-width="1"/>
+<text x="1076.8" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#34d399">35 OCW LECTURES</text>
+<rect x="891.0" y="18" width="118.5" height="22" rx="4" fill="#1b202a" stroke="#252b36" stroke-width="1"/>
+<text x="950.2" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#e09f6d">66 PREREQ EDGES</text>
+<rect x="791.3" y="18" width="91.7" height="22" rx="4" fill="#1b202a" stroke="#252b36" stroke-width="1"/>
+<text x="837.1" y="32.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9.8" fill="#7ea8e8">30 CONCEPTS</text>
+<text x="68.0" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D0</text>
+<text x="170.4" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D1</text>
+<text x="272.8" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D2</text>
+<text x="375.2" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D3</text>
+<text x="477.6" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D4</text>
+<text x="580.0" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D5</text>
+<text x="682.4" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D6</text>
+<text x="784.8" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D7</text>
+<text x="887.2" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D8</text>
+<text x="989.6" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D9</text>
+<text x="1092.0" y="76" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-weight="700" font-size="9" fill="#6b7280">D10</text>
+<path d="M724.4,269.0 C784.8,269.0 784.8,116.5 845.2,116.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,269.0 C836.0,269.0 836.0,116.5 845.2,116.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,360.5 C221.6,360.5 221.6,177.5 230.8,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,177.5 C221.6,177.5 221.6,177.5 230.8,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C836.0,391.0 836.0,131.8 947.6,131.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,195.8 C887.2,195.8 887.2,131.8 947.6,131.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,299.5 C938.4,299.5 938.4,131.8 947.6,131.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,269.0 C836.0,269.0 836.0,223.2 947.6,223.2" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,116.5 C938.4,116.5 938.4,223.2 947.6,223.2" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M314.8,360.5 C324.0,360.5 324.0,177.5 333.2,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,360.5 C272.8,360.5 272.8,177.5 333.2,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M110.0,269.0 C170.4,269.0 170.4,360.5 230.8,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,177.5 C221.6,177.5 221.6,360.5 230.8,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,360.5 C528.8,360.5 528.8,147.0 640.4,147.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,177.5 C528.8,177.5 528.8,147.0 640.4,147.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C631.2,269.0 631.2,147.0 640.4,147.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,360.5 C477.6,360.5 477.6,122.6 742.8,122.6" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,147.0 C733.6,147.0 733.6,122.6 742.8,122.6" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,415.4 C836.0,415.4 836.0,177.5 845.2,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,195.8 C836.0,195.8 836.0,177.5 845.2,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M1031.6,223.2 C1040.8,223.2 1040.8,177.5 1050.0,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C887.2,391.0 887.2,177.5 1050.0,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,177.5 C631.2,177.5 631.2,177.5 1050.0,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,238.5 C938.4,238.5 938.4,314.8 947.6,314.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,116.5 C938.4,116.5 938.4,314.8 947.6,314.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,147.0 C836.0,147.0 836.0,314.8 947.6,314.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,342.2 C887.2,342.2 887.2,314.8 947.6,314.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C784.8,391.0 784.8,238.5 845.2,238.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,269.0 C784.8,269.0 784.8,238.5 845.2,238.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,269.0 C836.0,269.0 836.0,238.5 845.2,238.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C733.6,391.0 733.6,195.8 742.8,195.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C682.4,269.0 682.4,195.8 742.8,195.8" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,147.0 C887.2,147.0 887.2,360.5 1050.0,360.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,360.5 C989.6,360.5 989.6,360.5 1050.0,360.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M1031.6,314.8 C1040.8,314.8 1040.8,360.5 1050.0,360.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,195.8 C836.0,195.8 836.0,299.5 845.2,299.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,269.0 C733.6,269.0 733.6,269.0 742.8,269.0" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C682.4,269.0 682.4,269.0 742.8,269.0" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,269.0 C836.0,269.0 836.0,360.5 845.2,360.5" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M314.8,360.5 C477.6,360.5 477.6,269.0 640.4,269.0" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C631.2,269.0 631.2,269.0 640.4,269.0" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M929.2,238.5 C938.4,238.5 938.4,406.2 947.6,406.2" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C836.0,391.0 836.0,406.2 947.6,406.2" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M519.6,177.5 C580.0,177.5 580.0,391.0 640.4,391.0" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M519.6,360.5 C580.0,360.5 580.0,391.0 640.4,391.0" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C631.2,269.0 631.2,391.0 640.4,391.0" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M826.8,195.8 C836.0,195.8 836.0,421.5 845.2,421.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,391.0 C784.8,391.0 784.8,421.5 845.2,421.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M110.0,269.0 C119.2,269.0 119.2,177.5 128.4,177.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C682.4,269.0 682.4,342.2 742.8,342.2" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,147.0 C733.6,147.0 733.6,342.2 742.8,342.2" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M622.0,269.0 C682.4,269.0 682.4,415.4 742.8,415.4" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,177.5 C580.0,177.5 580.0,415.4 742.8,415.4" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M724.4,147.0 C733.6,147.0 733.6,415.4 742.8,415.4" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M314.8,360.5 C426.4,360.5 426.4,269.0 538.0,269.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,177.5 C477.6,177.5 477.6,269.0 538.0,269.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M519.6,360.5 C528.8,360.5 528.8,269.0 538.0,269.0" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,360.5 C324.0,360.5 324.0,177.5 435.6,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,177.5 C324.0,177.5 324.0,177.5 435.6,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M314.8,177.5 C375.2,177.5 375.2,177.5 435.6,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,360.5 C426.4,360.5 426.4,177.5 435.6,177.5" fill="none" stroke="#e09f6d" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M417.2,177.5 C426.4,177.5 426.4,360.5 435.6,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,360.5 C324.0,360.5 324.0,360.5 435.6,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M212.4,177.5 C272.8,177.5 272.8,360.5 333.2,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M314.8,177.5 C324.0,177.5 324.0,360.5 333.2,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<path d="M110.0,269.0 C119.2,269.0 119.2,360.5 128.4,360.5" fill="none" stroke="#7ea8e8" stroke-opacity="0.45" stroke-width="1.2"/>
+<rect x="26.0" y="254.0" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="26.0" y="254.0" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="69.0" y="272.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">方程组几何</text>
+<rect x="128.4" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="128.4" y="162.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="171.4" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">矩阵乘法与逆</text>
+<rect x="128.4" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="128.4" y="345.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="171.4" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">高斯消元</text>
+<rect x="230.8" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="230.8" y="162.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="273.8" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">LU 分解</text>
+<rect x="230.8" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="230.8" y="345.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="273.8" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">向量空间</text>
+<rect x="333.2" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="333.2" y="162.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="376.2" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">列/零空间</text>
+<rect x="333.2" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="333.2" y="345.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="376.2" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">转置与置换</text>
+<rect x="435.6" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="435.6" y="162.5" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="478.6" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">行列式</text>
+<rect x="435.6" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="435.6" y="345.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="478.6" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">解的结构与秩</text>
+<rect x="538.0" y="254.0" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="538.0" y="254.0" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="581.0" y="272.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">基与维数</text>
+<rect x="640.4" y="132.0" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="640.4" y="132.0" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="683.4" y="150.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">四基本子空间</text>
+<rect x="640.4" y="254.0" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="640.4" y="254.0" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="683.4" y="272.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">正交性</text>
+<rect x="640.4" y="376.0" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="640.4" y="376.0" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="683.4" y="394.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">特征值/向量</text>
+<rect x="742.8" y="107.6" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="742.8" y="107.6" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="785.8" y="126.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">图与网络</text>
+<rect x="742.8" y="180.8" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="742.8" y="180.8" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="785.8" y="199.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">对角化</text>
+<rect x="742.8" y="254.0" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="742.8" y="254.0" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="785.8" y="272.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">投影</text>
+<rect x="742.8" y="327.2" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="742.8" y="327.2" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="785.8" y="345.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">矩阵空间/秩一</text>
+<rect x="742.8" y="400.4" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="742.8" y="400.4" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="785.8" y="418.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">线性变换</text>
+<rect x="845.2" y="101.5" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="845.2" y="101.5" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="888.2" y="120.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">GS &amp; QR 分解</text>
+<rect x="845.2" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#7ea8e8" stroke-width="1.2"/>
+<rect x="845.2" y="162.5" width="3" height="30" rx="1.5" fill="#7ea8e8"/>
+<text x="888.2" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">基变换</text>
+<rect x="845.2" y="223.5" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="845.2" y="223.5" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="888.2" y="242.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">对称/谱定理</text>
+<rect x="845.2" y="284.5" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="845.2" y="284.5" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="888.2" y="303.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">矩阵指数</text>
+<rect x="845.2" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="845.2" y="345.5" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="888.2" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">最小二乘</text>
+<rect x="845.2" y="406.5" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="845.2" y="406.5" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="888.2" y="425.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">Jordan 形</text>
+<rect x="947.6" y="116.8" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="947.6" y="116.8" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="990.6" y="135.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">Markov 矩阵</text>
+<rect x="947.6" y="208.2" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="947.6" y="208.2" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="990.6" y="226.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">傅里叶级数</text>
+<rect x="947.6" y="299.8" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="947.6" y="299.8" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="990.6" y="318.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">SVD 奇异值</text>
+<rect x="947.6" y="391.2" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="947.6" y="391.2" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="990.6" y="409.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">正定矩阵</text>
+<rect x="1050.0" y="162.5" width="84" height="30" rx="4" fill="#161920" stroke="#e09f6d" stroke-width="1.2"/>
+<rect x="1050.0" y="162.5" width="3" height="30" rx="1.5" fill="#e09f6d"/>
+<text x="1093.0" y="181.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">复矩阵 &amp; FFT</text>
+<rect x="1050.0" y="345.5" width="84" height="30" rx="4" fill="#161920" stroke="#34d399" stroke-width="1.2"/>
+<rect x="1050.0" y="345.5" width="3" height="30" rx="1.5" fill="#34d399"/>
+<text x="1093.0" y="364.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="10" fill="#e6e4de">伪逆 A⁺</text>
+<rect x="28" y="470" width="10" height="10" rx="2" fill="#7ea8e8"/>
+<text x="43" y="478.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#9ca3af">Linear Systems, Subspaces &amp; Transformations</text>
+<rect x="324.0" y="470" width="10" height="10" rx="2" fill="#34d399"/>
+<text x="339.0" y="478.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#9ca3af">Orthogonality, Projections, Least Squares &amp; Pseudoinverse</text>
+<rect x="704.0" y="470" width="10" height="10" rx="2" fill="#e09f6d"/>
+<text x="719.0" y="478.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#9ca3af">Eigenvalues, Spectral Theorem, SVD &amp; FFT</text>
+</svg>

@@ -239,7 +239,7 @@ const INDEX_HTML = `<!doctype html>
   <meta name="description" content="MIT 18.06 Linear Algebra (Gilbert Strang): 30 structured concept notes paired with a live interactive 66-edge prerequisite DAG and 35 OCW lecture links." />
   <link rel="canonical" href="https://yuze-li2026.github.io/linear-algebra-map/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -271,8 +271,12 @@ const INDEX_HTML = `<!doctype html>
 
   <div id="workspace" class="workspace mode-split">
     <aside id="sidebar" class="sidebar" aria-label="Concept index">
+      <div class="side-meta">
+        <span data-i18n="conceptsLabel">Concepts</span>
+        <span id="progress-text" class="mono">0 / 30</span>
+      </div>
       <div class="side-search">
-        <input id="search-input" type="search" autocomplete="off" placeholder="Filter 30 concepts…" />
+        <input id="search-input" type="search" autocomplete="off" placeholder="Filter 30 concepts… (/)" />
       </div>
       <nav id="concept-nav" class="concept-nav"></nav>
     </aside>
@@ -312,7 +316,7 @@ const INDEX_HTML = `<!doctype html>
     <section id="lectures-pane" class="lectures-pane" hidden></section>
   </div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
 `;
@@ -499,8 +503,19 @@ a:hover { text-decoration-color: currentColor; }
   flex-basis: 0;
   border-right: none;
 }
+.side-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px 4px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
 .side-search {
-  padding: 12px 12px 8px;
+  padding: 6px 12px 8px;
   flex-shrink: 0;
 }
 .side-search input {

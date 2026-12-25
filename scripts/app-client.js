@@ -2,15 +2,23 @@ const STORAGE_LANG = 'la1806_lang_v3';
 const STORAGE_THEME = 'la1806_theme_v3';
 const STORAGE_DONE = 'la1806_done_v3';
 
+function safeGet(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function safeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
 const I18N = {
   en: {
     bookName: 'Linear Algebra',
+    conceptsLabel: 'Concepts',
     tabSplit: 'Workbench',
     tabGraph: 'Full Graph',
     tabLectures: '35 Lectures',
     hideGraph: 'Hide Graph',
     showGraph: 'Show Graph',
-    filterPh: 'Filter 30 concepts…',
+    filterPh: 'Filter 30 concepts… (/)',
     focus: 'Focus',
     fit: 'Fit',
     allConcepts: 'All 30 Concepts',
@@ -40,12 +48,13 @@ const I18N = {
   },
   zh: {
     bookName: '线性代数笔记',
+    conceptsLabel: '概念索引',
     tabSplit: '正文与图谱',
     tabGraph: '全屏图谱',
     tabLectures: '35 讲视频',
     hideGraph: '隐藏图谱',
     showGraph: '显示图谱',
-    filterPh: '筛选 30 个概念…',
+    filterPh: '筛选 30 个概念… (/)',
     focus: '定位当前',
     fit: '适应全图',
     allConcepts: '全部 30 个概念',
@@ -81,9 +90,10 @@ let activeId = 'eigenvalues-and-eigenvectors';
 let mode = 'split';
 let activeTrack = 'all';
 let dagHidden = false;
-let lang = localStorage.getItem(STORAGE_LANG) || 'en';
-let theme = localStorage.getItem(STORAGE_THEME) || 'dark';
-const mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
+let lang = safeGet(STORAGE_LANG, 'en');
+let theme = safeGet(STORAGE_THEME, 'dark');
+let mastered;
+try { mastered = new Set(JSON.parse(safeGet(STORAGE_DONE, '[]'))); } catch { mastered = new Set(); }
 
 let posMap = new Map();
 let graphBounds = { w: 1800, h: 900 };
@@ -99,11 +109,11 @@ const nodeShort = (n) => (lang === 'en' ? (n.shortEn || n.nameEn) : n.name);
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem(STORAGE_THEME, theme);
+  safeSet(STORAGE_THEME, theme);
 }
 
 function applyLang() {
-  localStorage.setItem(STORAGE_LANG, lang);
+  safeSet(STORAGE_LANG, lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.getElementById('lang-btn').textContent = lang === 'en' ? '中文' : 'EN';
   document.getElementById('search-input').placeholder = t('filterPh');
@@ -112,6 +122,11 @@ function applyLang() {
     if (key === 'hideGraph') el.textContent = dagHidden ? t('showGraph') : t('hideGraph');
     else el.textContent = t(key);
   });
+}
+
+function updateProgress() {
+  const el = document.getElementById('progress-text');
+  if (el && graph) el.textContent = `${mastered.size} / ${graph.nodes.length}`;
 }
 
 function getAncestors(id) {
@@ -246,7 +261,8 @@ function renderReader() {
   document.getElementById('done-btn').addEventListener('click', () => {
     if (mastered.has(n.id)) mastered.delete(n.id);
     else mastered.add(n.id);
-    localStorage.setItem(STORAGE_DONE, JSON.stringify([...mastered]));
+    safeSet(STORAGE_DONE, JSON.stringify([...mastered]));
+    updateProgress();
     renderSidebar(document.getElementById('search-input').value);
     renderReader();
     renderDag(false);
@@ -539,14 +555,36 @@ function route() {
 async function init() {
   applyTheme();
   applyLang();
-  const res = await fetch('./data/graph.json?v=3');
+  const res = await fetch('./data/graph.json?v=4');
   graph = await res.json();
   for (const n of graph.nodes) byId.set(n.id, n);
   computeLayout();
+  updateProgress();
   renderTrackSelect();
   setupDagInteractions();
 
-  document.getElementById('search-input').addEventListener('input', (e) => renderSidebar(e.target.value));
+  const searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', (e) => renderSidebar(e.target.value));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) {
+      e.preventDefault();
+      document.getElementById('workspace').classList.remove('sidebar-collapsed');
+      searchInput.focus();
+      searchInput.select();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      renderSidebar('');
+      searchInput.blur();
+    }
+  });
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (mode === 'graph') fitGraph();
+      else if (mode === 'split' && !dagHidden) focusActiveNode();
+    }, 120);
+  });
   document.getElementById('menu-btn').addEventListener('click', () => {
     if (window.innerWidth <= 720) {
       document.getElementById('sidebar').classList.toggle('mobile-open');

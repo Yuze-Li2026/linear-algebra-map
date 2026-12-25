@@ -10,7 +10,10 @@
 
 Open the zero-install split reader & live dependency graph at **https://yuze-li2026.github.io/linear-algebra-map/**, or open this repository root directly in Obsidian.
 
-![MIT 18.06 30-Concept Prerequisite DAG](assets/mit-1806-dag.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-1806-dag-dark.svg" />
+  <img src="assets/mit-1806-dag.svg" alt="MIT 18.06 30-Concept Prerequisite DAG" width="100%" />
+</picture>
 
 ## Study Tracks
 
