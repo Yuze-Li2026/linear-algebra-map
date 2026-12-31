@@ -10,10 +10,9 @@
 
 Open the zero-install split reader & live dependency graph at **https://yuze-li2026.github.io/linear-algebra-map/**, or open this repository root directly in Obsidian.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-1806-dag-dark.svg" />
-  <img src="assets/mit-1806-dag.svg" alt="MIT 18.06 30-Concept Prerequisite DAG" width="100%" />
-</picture>
+## Start here
+
+Independent, AI-assisted supplementary notes. Not affiliated with or endorsed by MIT or Gilbert Strang. These notes do not represent the maintainer’s personal mastery. Read the [official syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/), then work through the [practice and checkpoint sheet](PRACTICE.md), starting with the first exercise. [Answers](SOLUTIONS.md) are separate to support recall; [source and license scope](SOURCES.md) explains third-party rights.
 
 ## Study Tracks
 
@@ -29,7 +28,7 @@ Conventions: matrices and vectors are real by default; vectors are columns; vect
 
 ## Lecture Video Index
 
-Matches the 35 MIT OCW Spring 2010 lecture videos (lectures 13, 24b, 32, and 34 are review sessions; the remaining 31 map to all 30 concept notes). [MIT OCW Videos](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/) · [Readings](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/) · [Assignments](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/)
+Matches the 35 MIT OCW Spring 2010 lecture videos (lectures 13, 24b, 32, and 34 are review sessions; the remaining 31 map to all 30 concept notes). [MIT OCW Videos](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) · [Readings](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/) · [Assignments](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/)
 
 | # | Lecture | Concepts |
 | --- | --- | --- |
@@ -89,10 +88,11 @@ Depth equals the longest prerequisite chain from the root concept. Every edge is
 
 ## Verification
 
-Verify all 30 notes, reciprocal DAG edges, acyclicity, LaTeX conventions, and MIT OCW lecture links:
+Check all 30 note structures, reciprocal DAG edges, acyclicity, LaTeX conventions, and lecture index consistency (not the mathematical truth of all notes or live availability of every external link). Run numerical checks for selected practice problems:
 
 ```bash
 node scripts/check-notes.mjs
+node scripts/check-practice.mjs
 ```
 
 ## Related Repositories

@@ -11,10 +11,9 @@
 
 无需安装即可直接打开[在线交互式 DAG 知识图谱](https://yuze-li2026.github.io/linear-algebra-map/)（支持点击任意概念高亮完整前置/后续依赖链、5 条学习路径高亮、KaTeX 公式阅读与掌握进度追踪）；也可在 GitHub 直接浏览或以 Obsidian 打开根目录使用局部图谱。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/mit-1806-dag-dark.svg" />
-  <img src="assets/mit-1806-dag.svg" alt="MIT 18.06 30-Concept Prerequisite DAG" width="100%" />
-</picture>
+## 学习入口
+
+本库为独立的 AI 辅助学习资料，并非 MIT 或 Gilbert Strang 的官方笔记，亦未获得其背书；内容不代表维护者已掌握全部知识。先查看[官方教学大纲](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/)，再从[独立练习与检查点](PRACTICE.md)的第一题开始，完成后对照[答案](SOLUTIONS.md)。[来源与许可范围](SOURCES.md)说明第三方材料权利。
 
 ## 从这里开始
 
@@ -30,7 +29,7 @@
 
 ## 课程视频索引
 
-采用 MIT OCW Spring 2010 视频目录的编号，共 35 段视频。其中 13、24b、32、34 是复习视频，31 段内容视频对应本库的 30 篇笔记。教材章节可在指定阅读表中查找。 [MIT OCW 视频目录](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/) · [指定阅读](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/)
+采用 MIT OCW Spring 2010 视频目录的编号，共 35 段视频。其中 13、24b、32、34 是复习视频，31 段内容视频对应本库的 30 篇笔记。教材章节可在指定阅读表中查找。 [MIT OCW 视频目录](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) · [指定阅读](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/)
 
 | 讲次 | 视频主题 | 知识点 |
 | --- | --- | --- |
@@ -98,6 +97,7 @@
 
 ```sh
 node scripts/check-notes.mjs
+node scripts/check-practice.mjs
 ```
 
 ## 关联开源 CS & AI 自学体系
