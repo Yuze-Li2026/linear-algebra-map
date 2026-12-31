@@ -218,8 +218,6 @@ function copyKatexVendor(outDir) {
   const fontsDst = join(dst, 'fonts');
   mkdirSync(fontsDst, { recursive: true });
   copyFileSync(join(katexDist, 'katex.min.css'), join(dst, 'katex.min.css'));
-  copyFileSync(join(katexDist, '..', 'LICENSE'), join(dst, 'LICENSE'));
-  copyFileSync(join(ROOT, 'licenses', 'KaTeX-fonts-OFL-1.1.txt'), join(fontsDst, 'OFL-1.1.txt'));
   for (const f of readdirSync(join(katexDist, 'fonts'))) {
     if (f.endsWith('.woff2')) copyFileSync(join(katexDist, 'fonts', f), join(fontsDst, f));
   }
@@ -241,7 +239,7 @@ const INDEX_HTML = `<!doctype html>
   <meta name="description" content="MIT 18.06 Linear Algebra (Gilbert Strang): 30 structured concept notes paired with a live interactive 66-edge prerequisite DAG and 35 OCW lecture links." />
   <link rel="canonical" href="https://yuze-li2026.github.io/linear-algebra-map/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -277,14 +275,13 @@ const INDEX_HTML = `<!doctype html>
         <span data-i18n="conceptsLabel">Concepts</span>
         <span id="progress-text" class="mono">0 / 30</span>
       </div>
-      <p style="padding: 0 12px; font-size: .82rem"><a href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/PRACTICE.md" target="_blank" rel="noopener">Start here / 学习与自测</a><br><span>Independent AI-assisted study aid / 非官方 AI 辅助资料</span><br><a href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/NOTICE.md" target="_blank" rel="noopener">来源与许可 / Sources &amp; licenses</a></p>
       <div class="side-search">
-        <input id="search-input" type="search" aria-label="Filter study topics" autocomplete="off" placeholder="Filter 30 concepts… (/)" />
+        <input id="search-input" type="search" autocomplete="off" placeholder="Filter 30 concepts… (/)" />
       </div>
       <nav id="concept-nav" class="concept-nav"></nav>
     </aside>
 
-    <main id="reader-pane" class="reader-pane" tabindex="-1"><p role="status" aria-live="polite">正在载入学习资料 / Loading study notes…</p></main>
+    <main id="reader-pane" class="reader-pane" tabindex="-1"></main>
 
     <div id="resizer" class="resizer" role="separator" aria-orientation="vertical" aria-label="Resize reader and graph panes" title="Drag to resize"></div>
 
@@ -311,7 +308,7 @@ const INDEX_HTML = `<!doctype html>
         <span><i class="swatch sw-active"></i><em data-i18n="legActive">Active</em></span>
         <span><i class="swatch sw-pre"></i><em data-i18n="legPre">Prerequisites</em></span>
         <span><i class="swatch sw-succ"></i><em data-i18n="legSucc">Unlocked</em></span>
-        <span><i class="swatch sw-done"></i><em data-i18n="legDone">Read</em></span>
+        <span><i class="swatch sw-done"></i><em data-i18n="legDone">Mastered</em></span>
         <span class="dag-hint" data-i18n="legHint">Drag to pan · Click node to read</span>
       </div>
     </section>
@@ -319,7 +316,7 @@ const INDEX_HTML = `<!doctype html>
     <section id="lectures-pane" class="lectures-pane" hidden></section>
   </div>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
 `;
@@ -931,15 +928,6 @@ mkdirSync(join(OUT_DIR, 'data'), { recursive: true });
 copyKatexVendor(OUT_DIR);
 writeFileSync(join(OUT_DIR, 'data', 'graph.json'), JSON.stringify({ nodes, edges, tracks, lectures }));
 writeFileSync(join(OUT_DIR, 'index.html'), INDEX_HTML);
-copyFileSync(join(ROOT, 'NOTICE.md'), join(OUT_DIR, 'NOTICE.md'));
-mkdirSync(dirname(join(OUT_DIR, 'LICENSE')), {recursive: true});
-copyFileSync(join(ROOT, 'LICENSE'), join(OUT_DIR, 'LICENSE'));
-mkdirSync(dirname(join(OUT_DIR, 'LICENSE-CONTENT')), {recursive: true});
-copyFileSync(join(ROOT, 'LICENSE-CONTENT'), join(OUT_DIR, 'LICENSE-CONTENT'));
-mkdirSync(dirname(join(OUT_DIR, 'SOURCES.md')), {recursive: true});
-copyFileSync(join(ROOT, 'SOURCES.md'), join(OUT_DIR, 'SOURCES.md'));
-mkdirSync(dirname(join(OUT_DIR, 'licenses/KaTeX-fonts-OFL-1.1.txt')), {recursive: true});
-copyFileSync(join(ROOT, 'licenses/KaTeX-fonts-OFL-1.1.txt'), join(OUT_DIR, 'licenses/KaTeX-fonts-OFL-1.1.txt'));
 writeFileSync(join(OUT_DIR, 'styles.css'), STYLES_CSS);
 writeFileSync(join(OUT_DIR, 'app.js'), APP_JS);
 writeFileSync(join(OUT_DIR, 'favicon.svg'), FAVICON_SVG);

@@ -12,7 +12,7 @@ function safeSet(key, value) {
 const I18N = {
   en: {
     bookName: 'Linear Algebra',
-    conceptsLabel: 'Read',
+    conceptsLabel: 'Concepts',
     tabSplit: 'Workbench',
     tabGraph: 'Full Graph',
     tabLectures: '35 Lectures',
@@ -24,11 +24,11 @@ const I18N = {
     allConcepts: 'All 30 Concepts',
     legActive: 'Active',
     legPre: 'Prerequisites',
-    legSucc: 'Successors',
-    legDone: 'Read',
+    legSucc: 'Unlocked',
+    legDone: 'Mastered',
     legHint: 'Drag to pan · Click node',
     prereqs: 'Prerequisites',
-    successors: 'Next Concepts',
+    successors: 'Unlocked Next',
     noneRoot: 'Starting concept',
     noneLeaf: 'Terminal concept',
     formulas: 'Core Formulas',
@@ -36,8 +36,8 @@ const I18N = {
     example: 'Worked Example',
     summary: 'Summary',
     ocw: 'MIT OCW Lectures',
-    markDone: 'Mark Read',
-    markedDone: '✓ Read',
+    markDone: 'Mark Mastered',
+    markedDone: '✓ Mastered',
     readNote: 'Read Note →',
     lecTitle: 'MIT 18.06 Lecture Video Index',
     lecSub: '35 MIT OCW Spring 2010 lectures mapped directly to the 30 concept notes.',
@@ -48,7 +48,7 @@ const I18N = {
   },
   zh: {
     bookName: '线性代数笔记',
-    conceptsLabel: '已读',
+    conceptsLabel: '概念索引',
     tabSplit: '正文与图谱',
     tabGraph: '全屏图谱',
     tabLectures: '35 讲视频',
@@ -60,8 +60,8 @@ const I18N = {
     allConcepts: '全部 30 个概念',
     legActive: '当前概念',
     legPre: '前置依赖链',
-    legSucc: '后续概念',
-    legDone: '已读',
+    legSucc: '后续解锁',
+    legDone: '已掌握',
     legHint: '拖拽平移 · 点击节点阅读',
     prereqs: '直接前置',
     successors: '后续概念',
@@ -72,8 +72,8 @@ const I18N = {
     example: '例题与检验',
     summary: '简要总结',
     ocw: 'MIT OCW 课程视频',
-    markDone: '标记已读',
-    markedDone: '✓ 已读',
+    markDone: '标记已掌握',
+    markedDone: '✓ 已掌握',
     readNote: '阅读笔记 →',
     lecTitle: 'MIT 18.06 课程视频索引',
     lecSub: '对应 MIT OCW Spring 2010 共 35 讲视频与 30 篇概念笔记。',
@@ -367,7 +367,7 @@ function renderDag(autoCamera = false) {
       ? `<circle cx="${p.w - 11}" cy="11" r="3.2" fill="var(--emerald)"/>`
       : '';
 
-    return `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(nodeTitle(n))}" transform="translate(${p.x}, ${p.y})">
+    return `<g class="${cls}" data-id="${esc(n.id)}" transform="translate(${p.x}, ${p.y})">
       <rect class="node-card" width="${p.w}" height="${p.h}" rx="6"/>
       ${doneMark}
       <text x="11" y="20" font-size="12" font-weight="600" fill="var(--ink)">${esc(clipped)}</text>
@@ -377,7 +377,6 @@ function renderDag(autoCamera = false) {
 
   svg.innerHTML = `<g id="dag-stage">${depthGuides}${edgesHtml}${nodesHtml}</g>`;
   svg.querySelectorAll('.dag-node').forEach((g) => {
-    g.addEventListener('keydown', (ev) => { if (['Enter', ' '].includes(ev.key)) { ev.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles:true })); } });
     g.addEventListener('click', (ev) => {
       if (dragMoved) return;
       ev.stopPropagation();
@@ -556,8 +555,7 @@ function route() {
 async function init() {
   applyTheme();
   applyLang();
-  const res = await fetch('./data/graph.json?v=8');
-  if (!res.ok) throw new Error('Study data could not load');
+  const res = await fetch('./data/graph.json?v=4');
   graph = await res.json();
   for (const n of graph.nodes) byId.set(n.id, n);
   computeLayout();
@@ -623,8 +621,4 @@ async function init() {
   route();
 }
 
-init().catch(() => {
-  const main = document.getElementById("reader-pane");
-  main.innerHTML = '<section role="alert"><h1>暂时无法载入 / Unable to load notes</h1><p>请刷新页面重试。Try reloading, or open the repository links above.</p><button class="text-btn" type="button" id="retry-load">重新加载 / Reload</button></section>';
-  document.getElementById("retry-load").addEventListener("click", () => location.reload());
-});
+init();

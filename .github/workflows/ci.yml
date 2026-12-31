@@ -16,11 +16,9 @@ jobs:
         with:
           node-version: '22'
       - name: Verify 30 concept notes, DAG acyclicity, LaTeX & MIT OCW index
-        run: |
-          node scripts/check-notes.mjs
-          node scripts/check-practice.mjs
+        run: node scripts/check-notes.mjs
       - name: Pre-render zero-CDN monograph & DAG explorer
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund katex marked
           node scripts/build-site.mjs --out _site
           node -e "import('node:fs').then(fs => { const d=JSON.parse(fs.readFileSync('_site/data/graph.json','utf8')); const h=fs.readFileSync('_site/index.html','utf8'); if (d.nodes.length < 30 || h.includes('jsdelivr') || !d.nodes[0].formulasHtml.includes('katex')) process.exit(1); console.log('Zero-CDN 18.06 OK:', d.nodes.length, 'concepts'); })"

@@ -22,10 +22,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - run: |
-          node scripts/check-notes.mjs
-          node scripts/check-practice.mjs
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check-notes.mjs
+      - run: npm install --no-save --no-audit --no-fund katex marked
       - run: node scripts/build-site.mjs --out _site
       - uses: actions/upload-pages-artifact@v5
         with:
