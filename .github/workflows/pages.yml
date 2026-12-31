@@ -25,7 +25,7 @@ jobs:
       - run: |
           node scripts/check-notes.mjs
           node scripts/check-practice.mjs
-      - run: npm install --no-save --no-audit --no-fund katex marked
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/build-site.mjs --out _site
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,0 +1,12 @@
+{
+  "name": "linear-algebra-map-site",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build": "node scripts/build-site.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.6",
+    "marked": "18.4.5"
+  }
+}

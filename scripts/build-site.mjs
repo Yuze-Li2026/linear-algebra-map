@@ -275,6 +275,7 @@ const INDEX_HTML = `<!doctype html>
         <span data-i18n="conceptsLabel">Concepts</span>
         <span id="progress-text" class="mono">0 / 30</span>
       </div>
+      <p style="padding: 0 12px; font-size: .82rem"><a href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/PRACTICE.md" target="_blank" rel="noopener">Start here / 学习与自测</a><br><span>Independent AI-assisted study aid / 非官方 AI 辅助资料</span></p>
       <div class="side-search">
         <input id="search-input" type="search" autocomplete="off" placeholder="Filter 30 concepts… (/)" />
       </div>
