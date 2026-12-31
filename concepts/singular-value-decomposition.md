@@ -32,7 +32,7 @@ $$
 
 **低秩近似。** 对 $0\le k\lt r$，截断前 $k$ 项得到 $A_k$。Eckart–Young 定理说，它在所有秩至多为 $k$ 的矩阵中达到最小误差。谱范数误差为 $\lVert A-A_k\rVert_2=\sigma_{k+1}$，Frobenius 范数误差为 $\lVert A-A_k\rVert_F=(\sum_{i\gt k}\sigma_i^2)^{1/2}$。谱范数的下界可直接验证：任何秩至多为 $k$ 的 $B$ 在 $\operatorname{span}(v_1,\ldots,v_{k+1})$ 上都有单位零向量 $z$，故 $\lVert A-B\rVert_2\ge\lVert(A-B)z\rVert=\lVert Az\rVert\ge\sigma_{k+1}$。 $k\ge r$ 时可直接保留 $A$。
 
-**几何与条件数。** $V^T$ 和 $U$ 是正交坐标变换， $\Sigma$ 伸缩各方向并消去输入零空间。单位球体的像是在列空间中的椭球体，半轴为非零奇异值。最大的奇异值满足 $\sigma_1=\max_{\lVert x\rVert=1}\lVert Ax\rVert$。对可逆方阵， $\kappa_2(A)=\sigma_1/\sigma_n$。复矩阵也有 SVD，此时两侧矩阵为酉矩阵， $V^T$ 换成 $V^H$。
+**几何与条件数。** $V^T$ 和 $U$ 是正交坐标变换， $\Sigma$ 伸缩各方向并消去输入零空间。单位球体的像是在列空间中的椭球体，半轴为非零奇异值。最大的奇异值满足 $\sigma_1=\max_{\lVert x\rVert=1}\lVert Ax\rVert$。对满列秩或满行秩的非空矩阵，令 $p=\min(m,n)$，二范数条件数为 $\kappa_2(A)=\lVert A\rVert_2\lVert A^+\rVert_2=\sigma_1/\sigma_p$。这里的 $A^+$ 是伪逆；秩亏时最小奇异值为零，通常将满秩求解问题的条件数记为无穷大（不可逆方阵的情形尤其如此）。复矩阵也有 SVD，此时两侧矩阵为酉矩阵， $V^T$ 换成 $V^H$。
 
 ## 例题与检验
 

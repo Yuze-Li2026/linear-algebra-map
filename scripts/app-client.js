@@ -11,6 +11,7 @@ function safeSet(key, value) {
 
 const I18N = {
   en: {
+    licenseNotice: "Sources & licenses",
     indexHeading: "Concept index",
     studyGuide: "Start / Exercises",
     independent: "Independent AI-assisted notes",
@@ -50,6 +51,7 @@ const I18N = {
     review: 'Review session',
   },
   zh: {
+    licenseNotice: "来源与许可",
     indexHeading: "概念目录",
     studyGuide: "学习与自测",
     independent: "独立 AI 辅助资料 · 非官方",
@@ -576,7 +578,8 @@ async function init() {
   applyTheme();
   document.getElementById("workspace").classList.toggle("dag-hidden", dagHidden);
   applyLang();
-  const res = await fetch('./data/graph.json?v=4');
+  const res = await fetch('./data/graph.json?v=7');
+  if (!res.ok) throw new Error("Study data could not load");
   graph = await res.json();
   for (const n of graph.nodes) byId.set(n.id, n);
   computeLayout();
@@ -642,4 +645,8 @@ async function init() {
   route();
 }
 
-init();
+init().catch(() => {
+  const main = document.getElementById("reader-pane");
+  main.innerHTML = '<section role="alert"><h1>暂时无法载入 / Unable to load notes</h1><p>请刷新页面重试。Try reloading, or open the repository links above.</p><button class="text-btn" type="button" id="retry-load">重新加载 / Reload</button></section>';
+  document.getElementById("retry-load").addEventListener("click", () => location.reload());
+});

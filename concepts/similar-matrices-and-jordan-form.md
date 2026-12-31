@@ -34,7 +34,7 @@ $$
 
 **块数和块大小。** 对固定的 $\lambda$， $\dim N((A-\lambda I)^k)-\dim N((A-\lambda I)^{k-1})$ 等于大小至少为 $k$ 的块数。取 $k=1$ 可得块数就是几何重数，各块大小之和等于代数重数。块的排列顺序可以改变，块的大小与特征值共同判定相似性。
 
-**幂与指数。** 对非负整数 $m$， $J_d(\lambda)^m=\sum_{j=0}^{\min(m,d-1)}\binom{m}{j}\lambda^{m-j}N^j$，其中标量的零次幂取 $1$。矩阵指数为 $e^{J_d(\lambda)t}=e^{\lambda t}\sum_{j=0}^{d-1}t^jN^j/j!$。这些式子可直接用于[差分方程与矩阵指数](differential-equations-and-exp-at.md)。
+**幂与指数。** 对非负整数 $m$， $J_d(\lambda)^m=\sum_{j=0}^{\min(m,d-1)}\binom{m}{j}\lambda^{m-j}N^j$，其中标量的零次幂取 $1$。矩阵指数为 $e^{J_d(\lambda)t}=e^{\lambda t}\sum_{j=0}^{d-1}t^jN^j/j!$。这些式子可直接用于[微分方程与矩阵指数](differential-equations-and-exp-at.md)。
 
 ## 例题与检验
 
