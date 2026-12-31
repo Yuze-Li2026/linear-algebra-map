@@ -4,7 +4,7 @@
 
 [![Interactive Reader & DAG](https://img.shields.io/badge/Interactive%20Reader-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
 [![CI](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
+[Code: MIT](LICENSE) · [Notes: CC BY-NC-SA 4.0](LICENSE-CONTENT) · [Notices](NOTICE.md)
 
 30 structured study notes (Chinese prose, English filenames & bilingual interactive UI) for Gilbert Strang's **MIT 18.06 Linear Algebra (Spring 2010)**, organized as a verified 66-edge prerequisite DAG and Obsidian vault.
 

@@ -28,7 +28,7 @@ $$
 
 **求解流程。** 把 $Ax=\lambda x$ 改写为 $(A-\lambda I)x=0$。要存在非零解 $x$，矩阵 $A-\lambda I$ 必须奇异，即 $\det(A-\lambda I)=0$。对于求得的每个 $\lambda$，用[零空间的求法](column-space-and-nullspace.md)解出对应的非零向量。特征值可以是复数，例如平面上逆时针旋转 $90^\circ$ 对应的特征值是 $\pm i$。代数重数是特征多项式中根的重数。几何重数是 $N(A-\lambda I)$ 的维数，至少为 $1$，且不超过代数重数。迹和行列式公式按代数重数计入全部复特征值。
 
-**典型例子。** 投影矩阵 $P$： $P^2=P$，若 $Px=\lambda x$ 则 $\lambda x = P^2x = \lambda^2 x$，故 $\lambda\in\lbrace0,1\rbrace$——投影方向特征值 $1$，被压掉的方向特征值 $0$。关于某个超平面的反射在切向上作用为 $1$，在法向上作用为 $-1$。上三角矩阵的特征值就在对角线上（ $A-\lambda I$ 仍是三角，行列式为对角元乘积）。
+**典型例子。** 投影矩阵 $P$： $P^2=P$，若 $Px=\lambda x$ 则 $\lambda x = P^2x = \lambda^2 x$，故 $\lambda\in\lbrace0,1\rbrace$——投影方向特征值 $1$，被压掉的方向特征值 $0$。关于过原点的超平面的线性反射在切向上作用为 $1$，在法向上作用为 $-1$。上三角矩阵的特征值就在对角线上（ $A-\lambda I$ 仍是三角，行列式为对角元乘积）。
 
 **迹与行列式。** 取特征多项式 $p(\lambda)=\det(A-\lambda I)$。行列式展开中， $\lambda^{n-1}$ 的项只能来自主对角线乘积，系数为 $(-1)^{n-1}\operatorname{tr}(A)$。而从 $p(\lambda)=\prod_{i=1}^n(\lambda_i-\lambda)$ 读取同一个系数，得到 $(-1)^{n-1}\sum_i\lambda_i$。令 $\lambda=0$ 则得到 $\det A=\prod_i\lambda_i$。[相似变换](similar-matrices-and-jordan-form.md)保留特征多项式，因此保留特征值、迹和行列式。
 

@@ -4,7 +4,7 @@
 
 [![Interactive DAG](https://img.shields.io/badge/Interactive%20DAG-GitHub%20Pages%20(KaTeX)-0f766e.svg)](https://yuze-li2026.github.io/linear-algebra-map/)
 [![CI](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuze-Li2026/linear-algebra-map/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-1b3b6f.svg)](LICENSE)
+[Code: MIT](LICENSE) · [Notes: CC BY-NC-SA 4.0](LICENSE-CONTENT) · [Notices](NOTICE.md)
 [![Concepts: 30](https://img.shields.io/badge/MIT%2018.06-30%20Concepts%20%C2%B7%2066%20Edges-9a3412.svg)](#依赖深度)
 
 用 30 篇笔记学习 Gilbert Strang 的线性代数课程。每篇包含定义、公式、推导和可复算的例题，附上前置概念、后续概念和对应的课程视频。
@@ -21,7 +21,7 @@
 | --- | --- |
 | 解方程、判断有解与唯一 | [线性方程组的几何](concepts/geometry-of-linear-equations.md) → [高斯消元](concepts/gaussian-elimination.md) → [向量空间与子空间](concepts/vector-spaces-and-subspaces.md) → [列空间与零空间](concepts/column-space-and-nullspace.md) → [解的结构与秩](concepts/complete-solution-and-rank.md) → [线性无关、基与维数](concepts/independence-basis-and-dimension.md) → [四个基本子空间](concepts/four-fundamental-subspaces.md) |
 | 理解误差、拟合与求解 | [正交性](concepts/orthogonality.md) → [投影](concepts/projections.md) → [最小二乘](concepts/least-squares.md) → [Gram-Schmidt正交化与QR分解](concepts/gram-schmidt-and-qr.md) → [左逆、右逆与伪逆](concepts/left-right-and-pseudoinverse.md) |
-| 理解特征值、矩阵幂与演化 | [行列式](concepts/determinants.md) → [特征值与特征向量](concepts/eigenvalues-and-eigenvectors.md) → [对角化](concepts/diagonalization.md) → [差分方程与矩阵指数](concepts/differential-equations-and-exp-at.md) → [Markov矩阵与稳态](concepts/markov-matrices-and-steady-state.md) |
+| 理解特征值、矩阵幂与演化 | [行列式](concepts/determinants.md) → [特征值与特征向量](concepts/eigenvalues-and-eigenvectors.md) → [对角化](concepts/diagonalization.md) → [微分方程与矩阵指数](concepts/differential-equations-and-exp-at.md) → [Markov矩阵与稳态](concepts/markov-matrices-and-steady-state.md) |
 | 理解矩阵分解与低秩近似 | [LU分解](concepts/lu-decomposition.md) → [矩阵空间与秩一矩阵](concepts/matrix-spaces-and-rank-one.md) → [Gram-Schmidt正交化与QR分解](concepts/gram-schmidt-and-qr.md) → [对称矩阵与谱定理](concepts/symmetric-matrices-and-spectral-theorem.md) → [奇异值分解](concepts/singular-value-decomposition.md) → [左逆、右逆与伪逆](concepts/left-right-and-pseudoinverse.md) |
 | 理解变换与坐标 | [线性无关、基与维数](concepts/independence-basis-and-dimension.md) → [线性变换](concepts/linear-transformations.md) → [基变换](concepts/change-of-basis.md) → [相似矩阵与Jordan标准形](concepts/similar-matrices-and-jordan-form.md) |
 
@@ -55,7 +55,7 @@
 | 20 | [克拉默法则、逆矩阵与体积](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/) | [行列式](concepts/determinants.md) |
 | 21 | [特征值与特征向量](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/) | [特征值与特征向量](concepts/eigenvalues-and-eigenvectors.md) |
 | 22 | [对角化与矩阵幂](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/) | [对角化](concepts/diagonalization.md) |
-| 23 | [微分方程与矩阵指数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/) | [差分方程与矩阵指数](concepts/differential-equations-and-exp-at.md) |
+| 23 | [微分方程与矩阵指数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/) | [微分方程与矩阵指数](concepts/differential-equations-and-exp-at.md) |
 | 24 | [Markov 矩阵与傅里叶级数](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/) | [Markov矩阵与稳态](concepts/markov-matrices-and-steady-state.md)、[傅里叶级数与正交基](concepts/fourier-series-and-orthogonal-bases.md) |
 | 24b | [第二次测验复习](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24b-quiz-2-review/) | 复习课 |
 | 25 | [对称矩阵与正定性](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/) | [对称矩阵与谱定理](concepts/symmetric-matrices-and-spectral-theorem.md)、[正定矩阵](concepts/positive-definite-matrices.md) |
@@ -85,7 +85,7 @@
 | 5 | [线性无关、基与维数](concepts/independence-basis-and-dimension.md) |
 | 6 | [四个基本子空间](concepts/four-fundamental-subspaces.md)、[正交性](concepts/orthogonality.md)、[特征值与特征向量](concepts/eigenvalues-and-eigenvectors.md) |
 | 7 | [矩阵空间与秩一矩阵](concepts/matrix-spaces-and-rank-one.md)、[图与网络](concepts/graphs-and-networks.md)、[投影](concepts/projections.md)、[对角化](concepts/diagonalization.md)、[线性变换](concepts/linear-transformations.md) |
-| 8 | [最小二乘](concepts/least-squares.md)、[Gram-Schmidt正交化与QR分解](concepts/gram-schmidt-and-qr.md)、[差分方程与矩阵指数](concepts/differential-equations-and-exp-at.md)、[对称矩阵与谱定理](concepts/symmetric-matrices-and-spectral-theorem.md)、[相似矩阵与Jordan标准形](concepts/similar-matrices-and-jordan-form.md)、[基变换](concepts/change-of-basis.md) |
+| 8 | [最小二乘](concepts/least-squares.md)、[Gram-Schmidt正交化与QR分解](concepts/gram-schmidt-and-qr.md)、[微分方程与矩阵指数](concepts/differential-equations-and-exp-at.md)、[对称矩阵与谱定理](concepts/symmetric-matrices-and-spectral-theorem.md)、[相似矩阵与Jordan标准形](concepts/similar-matrices-and-jordan-form.md)、[基变换](concepts/change-of-basis.md) |
 | 9 | [Markov矩阵与稳态](concepts/markov-matrices-and-steady-state.md)、[傅里叶级数与正交基](concepts/fourier-series-and-orthogonal-bases.md)、[正定矩阵](concepts/positive-definite-matrices.md)、[奇异值分解](concepts/singular-value-decomposition.md) |
 | 10 | [复数矩阵与快速傅里叶变换](concepts/complex-matrices-and-fft.md)、[左逆、右逆与伪逆](concepts/left-right-and-pseudoinverse.md) |
 

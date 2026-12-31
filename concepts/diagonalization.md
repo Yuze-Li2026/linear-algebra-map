@@ -49,7 +49,7 @@ $$
 
 ## 后续概念
 
-- [差分方程与矩阵指数](differential-equations-and-exp-at.md)
+- [微分方程与矩阵指数](differential-equations-and-exp-at.md)
 - [Markov矩阵与稳态](markov-matrices-and-steady-state.md)
 - [基变换](change-of-basis.md)
 - [相似矩阵与Jordan标准形](similar-matrices-and-jordan-form.md)
