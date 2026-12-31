@@ -16,7 +16,9 @@ jobs:
         with:
           node-version: '22'
       - name: Verify 30 concept notes, DAG acyclicity, LaTeX & MIT OCW index
-        run: node scripts/check-notes.mjs
+        run: |
+          node scripts/check-notes.mjs
+          node scripts/check-practice.mjs
       - name: Pre-render zero-CDN monograph & DAG explorer
         run: |
           npm install --no-save --no-audit --no-fund katex marked
