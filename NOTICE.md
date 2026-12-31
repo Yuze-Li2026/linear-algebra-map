@@ -1,6 +1,6 @@
 # License scope and third-party notices
 
-The top-level MIT license covers only original code and other original materials except where a more specific license is stated. It does not grant rights to third-party works, data, marks or official teaching materials.
+The top-level MIT license covers original software only. The separate notes license below applies to study content. It does not grant rights to third-party works, data, marks or official teaching materials.
 
 ## Course content
 
