@@ -11,10 +11,6 @@ function safeSet(key, value) {
 
 const I18N = {
   en: {
-    licenseNotice: "Sources & licenses",
-    indexHeading: "Concept index",
-    studyGuide: "Start / Exercises",
-    independent: "Independent AI-assisted notes",
     bookName: 'Linear Algebra',
     conceptsLabel: 'Read',
     tabSplit: 'Workbench',
@@ -51,10 +47,6 @@ const I18N = {
     review: 'Review session',
   },
   zh: {
-    licenseNotice: "来源与许可",
-    indexHeading: "概念目录",
-    studyGuide: "学习与自测",
-    independent: "独立 AI 辅助资料 · 非官方",
     bookName: '线性代数笔记',
     conceptsLabel: '已读',
     tabSplit: '正文与图谱',
@@ -94,10 +86,10 @@ const I18N = {
 
 let graph = null;
 const byId = new Map();
-let activeId = 'geometry-of-linear-equations';
+let activeId = 'eigenvalues-and-eigenvectors';
 let mode = 'split';
 let activeTrack = 'all';
-let dagHidden = window.innerWidth < 1360;
+let dagHidden = false;
 let lang = safeGet(STORAGE_LANG, 'en');
 let theme = safeGet(STORAGE_THEME, 'light');
 let mastered;
@@ -229,7 +221,6 @@ function renderReader() {
 
   document.getElementById('reader-pane').innerHTML = `
     <article class="article">
-      <div class="article-intro">
       <div class="article-top">
         <span>MIT 18.06 · DEPTH L${n.depth}</span>
         <div class="article-actions">
@@ -242,7 +233,6 @@ function renderReader() {
       <p class="article-sub">${esc(subTitle)}</p>
 
       <div class="def-box">${n.definitionHtml}</div>
-      </div>
 
       <div class="dep-strip">
         <div>
@@ -311,20 +301,9 @@ function focusActiveNode() {
   const rect = vp.getBoundingClientRect();
   const p = posMap.get(activeId);
   if (!rect.width || !rect.height || !p) return;
-  // Show the local prerequisite/successor neighborhood, not an isolated node.
-  // On narrow displays center the selected concept at legible scale; pan or fit all remains available.
-  const active = byId.get(activeId);
-  const neighborhood = [p, ...(active?.prereqs || []).map(q => posMap.get(q.id)),
-    ...(active?.successors || []).map(id => posMap.get(id))].filter(Boolean);
-  const x0 = Math.min(...neighborhood.map(q => q.x));
-  const x1 = Math.max(...neighborhood.map(q => q.x + q.w));
-  const y0 = Math.min(...neighborhood.map(q => q.y));
-  const y1 = Math.max(...neighborhood.map(q => q.y + q.h));
-  const fit = Math.min(1.05, (rect.width - 44) / (x1 - x0), (rect.height - 70) / (y1 - y0));
-  const useNeighborhood = rect.width >= 480 && fit >= 0.68;
-  view.s = useNeighborhood ? fit : (mode === 'graph' ? 0.96 : 0.90);
-  const cx = useNeighborhood ? (x0 + x1) / 2 : p.x + p.w / 2;
-  const cy = useNeighborhood ? (y0 + y1) / 2 : p.y + p.h / 2;
+  view.s = mode === 'graph' ? 0.92 : 0.86;
+  const cx = p.x + p.w / 2;
+  const cy = p.y + p.h / 2;
   view.x = rect.width / 2 - cx * view.s;
   view.y = rect.height / 2 - cy * view.s;
   applyTransform();
@@ -391,7 +370,7 @@ function renderDag(autoCamera = false) {
     return `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(nodeTitle(n))}" transform="translate(${p.x}, ${p.y})">
       <rect class="node-card" width="${p.w}" height="${p.h}" rx="6"/>
       ${doneMark}
-      <text x="11" y="20" font-size="13" font-weight="600" fill="var(--ink)">${esc(clipped)}</text>
+      <text x="11" y="20" font-size="12" font-weight="600" fill="var(--ink)">${esc(clipped)}</text>
       <text x="11" y="35" font-family="ui-monospace, monospace" font-size="10" fill="var(--ink-3)">L${n.depth} · ${n.prereqs.length}→${n.successors.length}</text>
     </g>`;
   }).join('');
@@ -414,7 +393,7 @@ function renderDag(autoCamera = false) {
   });
 
   if (autoCamera) {
-    if (activeTrack !== 'all' || (mode === 'graph' && window.innerWidth > 720)) fitGraph();
+    if (mode === 'graph' || activeTrack !== 'all') fitGraph();
     else focusActiveNode();
   } else {
     applyTransform();
@@ -576,10 +555,9 @@ function route() {
 
 async function init() {
   applyTheme();
-  document.getElementById("workspace").classList.toggle("dag-hidden", dagHidden);
   applyLang();
-  const res = await fetch('./data/graph.json?v=7');
-  if (!res.ok) throw new Error("Study data could not load");
+  const res = await fetch('./data/graph.json?v=8');
+  if (!res.ok) throw new Error('Study data could not load');
   graph = await res.json();
   for (const n of graph.nodes) byId.set(n.id, n);
   computeLayout();
@@ -605,7 +583,7 @@ async function init() {
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (mode === 'graph') { if (window.innerWidth <= 720) focusActiveNode(); else fitGraph(); }
+      if (mode === 'graph') fitGraph();
       else if (mode === 'split' && !dagHidden) focusActiveNode();
     }, 120);
   });

@@ -241,7 +241,7 @@ const INDEX_HTML = `<!doctype html>
   <meta name="description" content="MIT 18.06 Linear Algebra (Gilbert Strang): 30 structured concept notes paired with a live interactive 66-edge prerequisite DAG and 35 OCW lecture links." />
   <link rel="canonical" href="https://yuze-li2026.github.io/linear-algebra-map/" />
   <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -258,7 +258,6 @@ const INDEX_HTML = `<!doctype html>
       <button id="tab-split" class="nav-tab active" type="button" data-i18n="tabSplit">Workbench</button>
       <button id="tab-graph" class="nav-tab" type="button" data-i18n="tabGraph">Full Graph</button>
       <button id="tab-lectures" class="nav-tab" type="button" data-i18n="tabLectures">35 Lectures</button>
-      <a class="nav-tab guide-tab" href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/PRACTICE.md" target="_blank" rel="noopener" data-i18n="studyGuide">Study guide</a>
     </nav>
 
     <div class="topbar-right">
@@ -274,11 +273,11 @@ const INDEX_HTML = `<!doctype html>
 
   <div id="workspace" class="workspace mode-split">
     <aside id="sidebar" class="sidebar" aria-label="Concept index">
-      <div class="side-intro"><h2 data-i18n="indexHeading">Concept index</h2><a class="guide-link" href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/PRACTICE.md" target="_blank" rel="noopener"><span data-i18n="studyGuide">Study guide</span><span aria-hidden="true">↗</span></a><p data-i18n="independent">Independent AI-assisted notes</p><a class="text-link" href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/NOTICE.md" target="_blank" rel="noopener" data-i18n="licenseNotice">Sources &amp; licenses</a></div>
       <div class="side-meta">
         <span data-i18n="conceptsLabel">Concepts</span>
         <span id="progress-text" class="mono">0 / 30</span>
       </div>
+      <p style="padding: 0 12px; font-size: .82rem"><a href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/PRACTICE.md" target="_blank" rel="noopener">Start here / 学习与自测</a><br><span>Independent AI-assisted study aid / 非官方 AI 辅助资料</span><br><a href="https://github.com/Yuze-Li2026/linear-algebra-map/blob/main/NOTICE.md" target="_blank" rel="noopener">来源与许可 / Sources &amp; licenses</a></p>
       <div class="side-search">
         <input id="search-input" type="search" aria-label="Filter study topics" autocomplete="off" placeholder="Filter 30 concepts… (/)" />
       </div>
@@ -320,7 +319,7 @@ const INDEX_HTML = `<!doctype html>
     <section id="lectures-pane" class="lectures-pane" hidden></section>
   </div>
 
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>
 `;
@@ -941,7 +940,7 @@ mkdirSync(dirname(join(OUT_DIR, 'SOURCES.md')), {recursive: true});
 copyFileSync(join(ROOT, 'SOURCES.md'), join(OUT_DIR, 'SOURCES.md'));
 mkdirSync(dirname(join(OUT_DIR, 'licenses/KaTeX-fonts-OFL-1.1.txt')), {recursive: true});
 copyFileSync(join(ROOT, 'licenses/KaTeX-fonts-OFL-1.1.txt'), join(OUT_DIR, 'licenses/KaTeX-fonts-OFL-1.1.txt'));
-writeFileSync(join(OUT_DIR, 'styles.css'), STYLES_CSS + '\n' + readFileSync(join(ROOT, 'scripts', 'academic-reader.css'), 'utf8'));
+writeFileSync(join(OUT_DIR, 'styles.css'), STYLES_CSS);
 writeFileSync(join(OUT_DIR, 'app.js'), APP_JS);
 writeFileSync(join(OUT_DIR, 'favicon.svg'), FAVICON_SVG);
 writeFileSync(join(OUT_DIR, 'llms.txt'), buildLlms(nodes));
